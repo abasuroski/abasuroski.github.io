@@ -250,6 +250,93 @@ footer {
   border-top: 1px solid var(--border);
 }
 
+/* ── Project index ────────────────────────────────────── */
+.project-group-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin: 2.5rem 0 0.75rem;
+}
+
+.card-link-block {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-link-block h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.card-link-block p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+/* ── Project pages ────────────────────────────────────── */
+nav a.nav-name {
+  text-decoration: none;
+  color: var(--text);
+}
+
+.hero-short {
+  min-height: 30vh;
+  padding: 3rem 2rem 2rem;
+}
+
+.project-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.project-overview {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 680px;
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+
+.project-section { padding: 4rem 2rem; }
+.project-section.alt { background: var(--surface); }
+
+.project-section h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.project-section p {
+  color: var(--muted);
+  max-width: 680px;
+  margin-bottom: 1.5rem;
+}
+
+.video-placeholder {
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 1rem 0 1.5rem;
+}
+
 /* ── Responsive ───────────────────────────────────────── */
 @media (max-width: 600px) {
   nav ul { gap: 1.2rem; }
