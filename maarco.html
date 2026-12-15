@@ -17,39 +17,139 @@
 
   <section id="hero" class="hero-short">
     <div class="hero-inner">
-      <p class="project-eyebrow">Research</p>
+      <p class="project-eyebrow">Research — NC State EMSSL / ISSRL</p>
       <h1>MAARCO</h1>
-      <p class="tagline">Multiterrain Amphibious Arctic Rover</p>
+      <p class="tagline">Multi-Terrain Amphibious Arctic Rover</p>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <p class="project-overview"><!-- Overview of your role and the project --></p>
+      <p class="project-overview">
+        MAARCO studies the implementation of helical drives as a propulsion mechanism
+        capable of traversing the varied terrains of the Arctic — rocky ground, snow, ice,
+        thawed permafrost, and open ocean — to support autonomous data collection for
+        global warming research.
+      </p>
+      <p class="project-overview">
+        Helical drives convert rotational motion to linear motion. Counter-rotating drives
+        produce forward motion; adjacent rotations produce a "screw drive" (sideways motion);
+        and their propeller-like geometry enables underwater propulsion. A variable buoyancy
+        system using air- and water-fillable ballast on hinged arms allows the rover to
+        transition between land and water.
+      </p>
     </div>
   </section>
 
   <section class="project-section">
     <div class="container">
       <h2>Underwater</h2>
-      <p><!-- Describe your underwater work here --></p>
-      <div class="video-placeholder">[ Video placeholder ]</div>
+      <p>
+        The original MAARCO platform uses two helical drives for amphibious operation.
+        Olympic pool testing campaigns used two GoPro cameras (side and bottom views)
+        and a grid painted on the rover shell for tracking. Color masking and homography
+        transforms were used to extract position and velocity data.
+      </p>
+      <div class="img-row">
+        <img src="assets/maarco_pool_rover.png" alt="MAARCO rover in pool during underwater testing" />
+        <img src="assets/maarco_cv_grid.png" alt="Color-masked CV grid detection on rover shell" />
+      </div>
+      <div class="video-placeholder">[ Underwater testing video placeholder ]</div>
     </div>
   </section>
 
   <section class="project-section alt">
     <div class="container">
-      <h2>Quad Rover</h2>
-      <p><!-- Describe the quad rover work here --></p>
-      <div class="video-placeholder">[ Video placeholder ]</div>
+      <h2>4 Helical Drive Rover</h2>
+      <p>
+        During Fall 2024, I adapted the existing MAARCO terrestrial prototype CAD to house
+        four helical drives instead of two — special cylinders with blades that propel the
+        rover forwards and sideways. I oversaw machining, assembled the rover, and led the
+        testing campaign. A poster on this work was presented in Spring 2025.
+      </p>
+
+      <h3>Design</h3>
+      <ul class="project-list">
+        <li>Adapted existing 2-HD CAD to fit four helical drives with shorter blade geometry</li>
+        <li>Double nose cone — symmetric front and back for omnidirectional operation</li>
+        <li>Diagonal helical drives mirror each other to enable crab crawl and yaw modes</li>
+        <li>Designed the controls and electrical setup, including GoBilda Mecanum Mixer and power distribution board</li>
+      </ul>
+
+      <h3>Testing Results</h3>
+      <p>
+        <strong>Crab crawl</strong> mode worked well and proved faster than screw mode.
+        <strong>Screw mode</strong> suffered from sinkage — the 4-HD rover weighs ~30 lb
+        vs. ~12 lb for the 2-HD — and significant sand buildup between the middle plates
+        impaired movement. A plastic sheath following the plate outlines helped channel sand
+        through but didn't fully resolve the friction. <strong>Yaw</strong> was only reliable
+        on extremely flat surfaces.
+      </p>
+      <p>
+        I proposed design modifications based on these results to address the weight penalty
+        of the additional drives.
+      </p>
+
+      <h3>What I Took Away</h3>
+      <ul class="project-list">
+        <li>Simple changes to a working configuration often introduce unexpected side effects — treat every change as potentially breaking</li>
+        <li>Creative use of off-the-shelf solutions (GoBilda mixer) can dramatically cut development time and complexity</li>
+        <li>Mathematical predictions and physical reality can diverge significantly — especially with weight, friction, and terrain interaction</li>
+      </ul>
+
+      <div class="img-row">
+        <img src="assets/4hd_cad_render.png" alt="4 Helical Drive rover CAD render" />
+        <img src="assets/4hd_rover_sand_top.jpg" alt="4HD rover in sand during testing" />
+      </div>
+      <div class="img-row">
+        <img src="assets/4hd_rover_sand_wide.jpg" alt="4HD rover traversing sand volleyball court" />
+        <img src="assets/4hd_rover_tracks.jpg" alt="Screw mode tracks left in sand" />
+      </div>
+      <div class="video-placeholder">[ 4HD testing video placeholder ]</div>
     </div>
   </section>
 
   <section class="project-section">
     <div class="container">
-      <h2>Snow Campaign Video Analysis</h2>
-      <p><!-- Describe the snow campaign and your analysis work --></p>
-      <div class="video-placeholder">[ Video placeholder ]</div>
+      <h2>Video Analysis — Snow &amp; Underwater Campaigns</h2>
+      <p>
+        During Summer 2025 at the Engineering Mechanics and Space Systems Lab, I led the
+        effort to analyze footage from both the underwater and snow testing campaigns across
+        two rover platforms. This work was presented at the summer symposium.
+      </p>
+
+      <img src="assets/urs_poster.webp" alt="Andrea presenting the MAARCO poster at the URS symposium"
+           style="width:100%; max-width:720px; border-radius:8px; margin:1rem 0 1.5rem;" />
+
+      <h3 style="font-size:1rem; font-weight:600; margin-bottom:0.5rem;">Snow Campaign</h3>
+      <p>
+        I devised a protocol for a team of undergraduate students to manually mark rover
+        position through time in the GoPro footage. Using the built-in ground markers,
+        I then mathematically transformed the pixel coordinates into real-world 3D
+        coordinates via homography transformation.
+      </p>
+      <p>
+        Terrain conditions tested: downhill, uphill, straight; flat vs. disturbed snow;
+        payload vs. no payload; turning, flat-line, and sinusoidal paths.
+      </p>
+
+      <h3 style="font-size:1rem; font-weight:600; margin:1.25rem 0 0.5rem;">Underwater</h3>
+      <p>
+        We experimented with different colors, sizes, and spacings of a grid of circles
+        painted on the rover shell. A color-based computer vision pipeline automatically
+        detected and found the centroid of each circle, then applied the same homography
+        principles to convert pixel positions to real-world coordinates.
+      </p>
+
+      <h3 style="font-size:1rem; font-weight:600; margin:1.25rem 0 0.5rem;">What I Took Away</h3>
+      <ul class="project-list">
+        <li>Camera optics, perspective transformations, and lens distortion correction</li>
+        <li>Writing SOPs and leading a group of undergraduates through a structured analysis process</li>
+        <li>Tradeoffs between human annotation and automated computer vision — each has failure modes the other doesn't</li>
+        <li>Getting to 90% accuracy is tractable; pushing beyond that is a significantly harder problem</li>
+      </ul>
+
+      <div class="video-placeholder">[ Snow campaign footage / analysis plots placeholder ]</div>
     </div>
   </section>
 

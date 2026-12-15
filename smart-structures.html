@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flexible Robotic Fish — Andrea Basuroski</title>
+  <title>SMA-Based Soft Robotic Fish — Andrea Basuroski</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -17,22 +17,113 @@
 
   <section id="hero" class="hero-short">
     <div class="hero-inner">
-      <p class="project-eyebrow">Smart Structures — Final Project</p>
-      <h1>Flexible Robotic Fish</h1>
-      <p class="tagline"><!-- One-line description --></p>
+      <p class="project-eyebrow">MAE 538: Smart Structures — Final Project</p>
+      <h1>SMA-Based Soft Robotic Fish</h1>
+      <p class="tagline">Shape memory alloy actuated fish tail for silent underwater exploration</p>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <p class="project-overview"><!-- Project overview --></p>
+      <p class="project-overview">
+        Demonstrated the effectiveness of using two antagonistic Nitinol wires to actuate
+        the flapping of a fish tail. Five configurations were designed, fabricated, and tested,
+        with a cyclical endurance test performed on the best-performing design.
+      </p>
+    </div>
+  </section>
 
-      <h2>Design</h2>
-      <p><!-- Describe the design and materials --></p>
-      <div class="video-placeholder">[ Video / image placeholder ]</div>
+  <section class="project-section">
+    <div class="container">
+      <h2>Motivation</h2>
+      <p>
+        Current tools for underwater environment exploration — divers and ROVs — are noisy
+        and disruptive to the ecosystems they study. The goal was to design a lightweight,
+        low-cost animatronic fish actuated by shape memory alloys (SMAs) that could serve
+        as a quiet platform for cameras and sensors.
+      </p>
+      <p>
+        Existing bio-inspired fish robots (SoFi, AIRCUDA) rely on pneumatic systems that
+        still require motors and complex components. SMAs offer simpler actuation at lower
+        voltage than piezoelectric alternatives, and produce biologically realistic bending
+        motion.
+      </p>
+    </div>
+  </section>
 
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Design &amp; Manufacturing</h2>
+      <p>
+        Five CAD designs (A–E) tested different Nitinol wire routing geometries (U-shape vs.
+        L-shape) to maximize tail deflection while avoiding wire deformation. Iterations
+        improved wire freedom through larger clearances, slot ribs, and repositioned anchor
+        points.
+      </p>
+      <p>
+        The final prototype (~14 cm) used a thin PET spine with PLA/PETG 3D-printed ribs
+        and fixtures. Wire diameter: 0.5 mm. Connections used wrapping and heat shrink
+        to avoid overheating from soldering. Total build cost: ~$10.
+      </p>
+      <div class="video-placeholder">[ Design photos / CAD renders placeholder ]</div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
+      <h2>Modeling</h2>
+      <p>
+        The SMA wire force was modeled using recoverable blocked stress:
+      </p>
+      <pre class="equation">T_r = Y(ξ)S_L / 2 · [1 − cos(a_A(T − A_s))]
+F_b = T_r · A · sin(α)</pre>
+      <p>
+        Tip deflection was estimated by modeling the spine as a cantilever beam:
+      </p>
+      <pre class="equation">θ_tip ≈ F_⊥ L² / (EI + k_θ L)</pre>
+      <p>
+        Thermal effects were also modeled for air, water, and fan cooling conditions.
+        The model predicted inability to fully straighten past neutral for designs C and D,
+        consistent with experimental results.
+      </p>
+    </div>
+  </section>
+
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Testing</h2>
+      <p>Three rounds of tests were conducted at 3V/3A and 4V/4A:</p>
+      <ul class="project-list">
+        <li><strong>Round 1:</strong> All designs, wire on one side — best deflection from designs A, B, C (~40° max)</li>
+        <li><strong>Round 2:</strong> All designs, wire both sides — Design E was the only one able to cross neutral in both directions (~18° max)</li>
+        <li><strong>Round 3:</strong> Design E cyclical loading — −3.5° to +5° average deflection, 28° max at 4A</li>
+      </ul>
+      <p>
+        Cyclical test controlled by an Arduino Uno with a simple time-based loop, MOSFET
+        power switching, two benchtop power supplies, and a desktop fan for cooling.
+        Deflection angle measured by video screenshot and online protractor tool.
+      </p>
+      <div class="video-placeholder">[ Testing video placeholder ]</div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
       <h2>Results</h2>
-      <p><!-- Outcomes --></p>
+      <p>
+        Design E achieved bidirectional actuation past neutral — a key milestone for realistic
+        fish tail motion. Sources of error included suboptimal timing, uneven cooling,
+        inconsistent camera angles, and lack of an infrared camera for thermal verification.
+      </p>
+      <div class="video-placeholder">[ Results charts / poster placeholder ]</div>
+
+      <h2 style="margin-top:2rem;">Future Work</h2>
+      <ul class="project-list">
+        <li>Thinner Nitinol wires and series/parallel wiring for greater deflection and frequency</li>
+        <li>Refined mathematical models for better control parameter prediction</li>
+        <li>Geometry refinements to reduce unwanted stiffness and friction</li>
+        <li>Underwater testing to measure thrust and propulsion efficiency</li>
+      </ul>
     </div>
   </section>
 

@@ -322,6 +322,49 @@ nav a.nav-name {
   margin-bottom: 1.5rem;
 }
 
+.project-section h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.img-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0.75rem 0 1.25rem;
+  max-width: 720px;
+}
+
+.img-row img {
+  width: 100%;
+  border-radius: var(--radius);
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .img-row { grid-template-columns: 1fr; }
+}
+
+.project-list {
+  margin: 0 0 1.5rem 1.25rem;
+  color: var(--muted);
+}
+
+.project-list li { margin-bottom: 0.4rem; }
+
+pre.equation {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin: 0.5rem 0 1.25rem;
+  white-space: pre-wrap;
+  color: var(--text);
+}
+
 .video-placeholder {
   width: 100%;
   max-width: 720px;

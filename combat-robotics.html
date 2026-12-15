@@ -17,22 +17,94 @@
 
   <section id="hero" class="hero-short">
     <div class="hero-inner">
-      <p class="project-eyebrow">Combat Robotics</p>
-      <h1><!-- Robot name --></h1>
-      <p class="tagline"><!-- Weight class / competition --></p>
+      <p class="project-eyebrow">NCSU Battlepack Club</p>
+      <h1>Ankle Biter</h1>
+      <p class="tagline">Ring spinner with a custom built-in brushless motor — plastic antweight class</p>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <p class="project-overview"><!-- Project overview --></p>
+      <p class="project-overview">
+        Battlepack is a combat robotics club my friends and I revived during freshman year.
+        We build robots in teams of 2–3 and compete in regional competitions against other
+        builders and college teams. Ankle Biter is my solo build: a ring spinner with an
+        integrated brushless motor — a deliberate departure from the conventional drone-motor
+        approach.
+      </p>
+    </div>
+  </section>
 
+  <section class="project-section">
+    <div class="container">
       <h2>Design</h2>
-      <p><!-- Describe the robot design --></p>
-      <div class="video-placeholder">[ Video / image placeholder ]</div>
+      <p>
+        Ring spinners are a standard antweight archetype — but most use an off-the-shelf
+        drone motor driving an external spinning ring. I integrated the motor directly into
+        the structure itself, eliminating the friction losses of a separate motor-to-ring
+        interface. The coils are wound into the chassis; the ring acts as the rotor.
+      </p>
+      <p>
+        I purchased a stator, cut out a section, and wound the coils myself. The magnets
+        are press-fit directly into the ring, making the ring itself the rotor. This
+        required designing the motor from scratch — not just selecting off-the-shelf parts.
+      </p>
 
-      <h2>Competition</h2>
-      <p><!-- Competition results / experience --></p>
+      <h3>Motor Design Decisions</h3>
+      <p>Key electrical design choices I had to reason through:</p>
+      <ul class="project-list">
+        <li>Stator-to-magnet pole ratio</li>
+        <li>Copper wire diameter and number of windings per pole</li>
+        <li>Motor controller selection and amperage rating</li>
+        <li>LiPo cell count and discharge rating</li>
+        <li>Magnet dimensions and flux density</li>
+      </ul>
+      <p>
+        To verify the motor was performing as expected, I analyzed back-EMF waveforms
+        with an oscilloscope — which let me confirm winding quality and estimate the
+        motor's KV rating without a dynamometer.
+      </p>
+
+      <div class="img-row">
+        <img src="assets/ankle_biter_cad_top.png" alt="Ankle Biter CAD — top view showing internal layout" />
+        <img src="assets/ankle_biter_cad_iso.png" alt="Ankle Biter CAD — isometric view" />
+      </div>
+
+      <h3>The Coils</h3>
+      <div class="img-row">
+        <img src="assets/ankle_biter_coils_closeup.jpg" alt="Hand-wound stator coils — six poles of copper magnet wire wound around square stator teeth" />
+        <img src="assets/ankle_biter_internals_scale.jpg" alt="Robot internals with banana for scale — coils around perimeter, ESC, receiver, and wiring" />
+      </div>
+
+      <h3>The Ring</h3>
+      <div class="img-row">
+        <img src="assets/ankle_biter_ring_magnets_v1.jpg" alt="Spinner ring v1 — 3D-printed ring with alternating polarity magnets press-fit into slots" />
+        <img src="assets/ankle_biter_ring_magnets_v2.jpg" alt="Spinner ring v2 — revised 3D-printed ring with magnets seated in slots" />
+      </div>
+
+      <h3>Full Assembly</h3>
+      <img src="assets/ankle_biter_assembly.jpg" alt="Full robot assembly — coils around inner perimeter, orange drive wheels, ESC, LiPo, bearings, with RC transmitter in background"
+           style="width:100%; max-width:720px; border-radius:8px; margin:0.5rem 0 1.5rem;" />
+
+      <div class="video-placeholder">[ Fight / competition video placeholder ]</div>
+    </div>
+  </section>
+
+  <section class="project-section alt">
+    <div class="container">
+      <img src="assets/ankle_biter_competition.jpg" alt="Battlepack team at a regional competition"
+           style="width:100%; max-width:720px; border-radius:8px; margin:0 0 1.5rem;" />
+
+      <h2>What I Learned</h2>
+      <ul class="project-list">
+        <li>Brushless motor design from first principles — winding theory, pole ratios, back-EMF</li>
+        <li>Using an oscilloscope to characterize motor performance without a dyno</li>
+        <li>RC systems: receivers, transceivers, channel configuration, ESC programming</li>
+        <li>LiPo battery selection — cell count, C-rating, and safe handling</li>
+        <li>Designing in tight footprints — every millimeter counts in antweight class</li>
+        <li>How print orientation affects strength and failure modes of 3D-printed parts</li>
+        <li>How interdisciplinary this field is: mechanical, electrical, and controls all in one small robot</li>
+      </ul>
     </div>
   </section>
 

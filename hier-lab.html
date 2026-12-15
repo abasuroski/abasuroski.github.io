@@ -17,24 +17,62 @@
 
   <section id="hero" class="hero-short">
     <div class="hero-inner">
-      <p class="project-eyebrow">Research</p>
+      <p class="project-eyebrow">Research — HIER Lab, NC State (Advisor: Dr. Jaemin Lee)</p>
       <h1>HIER Lab</h1>
-      <p class="tagline"><!-- Lab full name / university --></p>
+      <p class="tagline">Transformable arm and humanoid arm projects</p>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <p class="project-overview"><!-- Overview of your role in the lab --></p>
+      <p class="project-overview"><!-- Overview of your overall role in the lab --></p>
     </div>
   </section>
 
   <section class="project-section">
     <div class="container">
-      <h2>Transformable Arm</h2>
-      <p><!-- Describe the transformable arm project --></p>
-      <div class="video-placeholder">[ Video placeholder ]</div>
-      <div class="video-placeholder">[ Video placeholder ]</div>
+      <h2>Transformable Arm for Quadruped Robots</h2>
+      <p>
+        Quadrupedal robots must often manipulate objects to perform practical, real-world
+        tasks, but existing manipulators lack the versatility to handle diverse objects
+        while maintaining safe operation in complex environments. This project develops a
+        transformable robotic arm capable of switching between fine manipulation of small
+        objects and safe interaction with larger ones — including a wheel mode for locomotion
+        support.
+      </p>
+      <p>
+        Inspired by Dr. Lee's 2024 paper on safety-critical autonomous inspection using
+        quadrupedal robots equipped with roller arms. A mechanical gripper and parallelogram
+        4-bar linkage were added to increase usability beyond the original roller arm concept.
+        The arm is designed to mount on a Unitree Go2.
+      </p>
+
+      <h3 style="margin-top:1.5rem; font-size:1rem; font-weight:600;">Hardware</h3>
+      <ul class="project-list">
+        <li>Mostly 3D-printed parts for rapid iteration</li>
+        <li>3 high-torque BLDC motors, 1 medium-torque motor, 3 small stepper motors for the end effector</li>
+        <li>CAN bus communication for joint control</li>
+        <li>STM32 on-board controller</li>
+      </ul>
+
+      <h3 style="margin-top:1.5rem; font-size:1rem; font-weight:600;">Transition Mechanism</h3>
+      <p>
+        Testing multiple switching configurations between manipulation and wheel modes:
+        lead screw actuation, gear-constrained and pulley-driven designs, and an
+        experimental transmission mechanism inspired by motorcycle transmissions.
+      </p>
+
+      <div class="video-placeholder">[ Transformable arm demo video placeholder ]</div>
+      <div class="video-placeholder">[ Simulation / prototype photos placeholder ]</div>
+
+      <h3 style="margin-top:1.5rem; font-size:1rem; font-weight:600;">Ongoing &amp; Future Work</h3>
+      <ul class="project-list">
+        <li>Importing simplified model into MuJoCo simulation environment</li>
+        <li>Choosing control scheme (joint-space, impedance control)</li>
+        <li>Writing control architecture between the Go2 and the arm</li>
+        <li>Setting up electrical power distribution board and LiPo batteries on the Go2</li>
+        <li>Integrating cameras and vision logic for hardware demonstrations</li>
+      </ul>
     </div>
   </section>
 
@@ -42,7 +80,7 @@
     <div class="container">
       <h2>Humanoid Arm</h2>
       <p><!-- Describe the humanoid arm project --></p>
-      <div class="video-placeholder">[ Video placeholder ]</div>
+      <div class="video-placeholder">[ Humanoid arm video / photo placeholder ]</div>
     </div>
   </section>
 

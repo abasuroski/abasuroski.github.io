@@ -17,22 +17,93 @@
 
   <section id="hero" class="hero-short">
     <div class="hero-inner">
-      <p class="project-eyebrow">Advanced Robotics — Final Project</p>
-      <h1><!-- Project name --></h1>
-      <p class="tagline"><!-- One-line description --></p>
+      <p class="project-eyebrow">MAE 589: Advanced Robotics — Final Project</p>
+      <h1>Control &amp; Simulation of a Transformable Robotic Arm</h1>
+      <p class="tagline">MuJoCo simulation framework for a 4-DOF reconfigurable arm on a Unitree Go2 quadruped</p>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <p class="project-overview"><!-- Project overview --></p>
+      <p class="project-overview">
+        Reconfigurable robotic arms provide enhanced versatility for loco-manipulation tasks
+        without increasing system complexity. This project developed a control simulation
+        framework in MuJoCo for a custom 4-DOF transformable arm designed for integration
+        with a quadruped, with two distinct operating configurations.
+      </p>
+    </div>
+  </section>
 
-      <h2>Approach</h2>
-      <p><!-- Your methodology --></p>
+  <section class="project-section">
+    <div class="container">
+      <h2>Background</h2>
 
-      <h2>Results</h2>
-      <p><!-- Outcomes --></p>
-      <div class="video-placeholder">[ Video / image placeholder ]</div>
+      <h3>Loco-Manipulation</h3>
+      <p>
+        Loco-manipulation of quadrupeds is a growing area in robotics, spanning a range of
+        approaches in complexity:
+      </p>
+      <ul class="project-list">
+        <li>Using the robot body itself to push objects</li>
+        <li>Using legs as manipulators — with or without attached mechanisms</li>
+        <li>Mounting dedicated manipulators for object handling and active stability control</li>
+        <li>Planar 4-bar linkages in custom robotic legs, which can double as manipulators when the robot is inverted</li>
+      </ul>
+
+      <h3>Transformable Manipulators</h3>
+      <p>
+        While most commercial arms use simple kinematic chains suited to industrial environments,
+        recent research has focused on arms that adapt their structure to the task at hand.
+        Notable examples include the Prismatic-Bending Transformable (PBT) Joint for
+        increased dexterity, origami-inspired tendon-driven mechanisms, self-releasable
+        modular designs that change DOFs and reach on demand, and Deployable Kinematic Chains
+        (DKCs) that fold, unfold, and reassign joint roles dynamically.
+      </p>
+
+      <h3>Motivation</h3>
+      <p>
+        This work builds on Lee et al.'s roller-bar system, which allows a quadruped to
+        seamlessly transition between levels of a distillation column. To increase practical
+        utility, a parallelogram 4-bar linkage and gripper were added, enabling the same arm
+        to also pick up small objects and perform precise actions such as button pressing —
+        without adding a separate manipulator.
+      </p>
+    </div>
+  </section>
+
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Arm Design</h2>
+      <p>
+        The arm has two configurations:
+      </p>
+      <ul class="project-list">
+        <li><strong>Manipulator mode</strong> — parallelogram linkage deploys the gripper for fine manipulation of small objects</li>
+        <li><strong>Roller bar mode</strong> — gripper retracts, the roller bar extends for pushing large obstacles or supporting locomotion</li>
+      </ul>
+      <p>
+        The kinematic chain has 4 DOF: 3 revolute joints and 1 prismatic joint (lead screw).
+        The transforming section uses a closed-chain mechanism with 8 links connected through
+        the lead screw.
+      </p>
+      <div class="video-placeholder">[ CAD / prototype photo placeholder ]</div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
+      <h2>Simulation</h2>
+      <p><!-- Describe your MuJoCo simulation setup and results --></p>
+      <div class="video-placeholder">[ Simulation demo video placeholder ]</div>
+      <div class="video-placeholder">[ Results / controller plots placeholder ]</div>
+    </div>
+  </section>
+
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Controller</h2>
+      <p><!-- Describe the control architecture and what you tested --></p>
+      <div class="video-placeholder">[ Controller demo placeholder ]</div>
     </div>
   </section>
 
