@@ -60,9 +60,17 @@
         <li>Magnet dimensions and flux density</li>
       </ul>
       <p>
+        The final motor spec: 36-slot stator, 40 poles (magnets press-fit into the ring),
+        ~28 turns of enamel copper wire per slot wound by hand. The 36-slot / 40-pole
+        combination gives a low cogging torque and smooth rotation — desirable for a spinner
+        that needs to ramp up and sustain speed continuously.
+      </p>
+      <p>
         To verify the motor was performing as expected, I analyzed back-EMF waveforms
         with an oscilloscope — which let me confirm winding quality and estimate the
-        motor's KV rating without a dynamometer.
+        motor's KV rating without a dynamometer. Troubleshooting included checking winding
+        direction consistency (CW vs. CCW per slot), ESC phase wiring order, enamel
+        insulation removal quality, and rotor air gap.
       </p>
 
       <div class="img-row">
