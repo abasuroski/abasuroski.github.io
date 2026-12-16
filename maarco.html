@@ -43,12 +43,35 @@
 
   <section class="project-section">
     <div class="container">
+      <h2>Helical Drive Parameter Study</h2>
+      <p>
+        A terrestrial test platform was built to systematically study how helical drive
+        geometry affects performance in sand and snow. The parameters tested:
+      </p>
+      <ul class="project-list">
+        <li><strong>Pitch angle</strong> — blade helix angle relative to the drive axis</li>
+        <li><strong>Pitch length</strong> — distance between blade starts along the axis</li>
+        <li><strong>Number of starts</strong> — single-start vs. multi-start helix</li>
+        <li><strong>Blade height</strong> — depth of bite into terrain</li>
+        <li><strong>Ballast diameter</strong> — central cylinder size affecting ground clearance</li>
+      </ul>
+      <p>
+        Blade parameters optimized for water propulsion are not necessarily ideal for
+        terrestrial traction — finding the right tradeoff was a central design challenge.
+      </p>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
       <h2>Underwater</h2>
       <p>
         The original MAARCO platform uses two helical drives for amphibious operation.
         Olympic pool testing campaigns used two GoPro cameras (side and bottom views)
-        and a grid painted on the rover shell for tracking. Color masking and homography
-        transforms were used to extract position and velocity data.
+        with a grid of colored circles painted on the rover shell. The CV pipeline:
+        color masking → morphology analysis → circle centroid detection → homography
+        transform to real-world coordinates, plus optical flow tracking for velocity.
+        Camera distortion from the underwater housings was characterized and corrected.
       </p>
       <div class="img-row">
         <img src="assets/maarco_pool_rover.png" alt="MAARCO rover in pool during underwater testing" />
@@ -150,6 +173,20 @@
       </ul>
 
       <div class="video-placeholder">[ Snow campaign footage / analysis plots placeholder ]</div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
+      <h2>Research Posters</h2>
+      <figure class="poster-embed">
+        <img src="assets/summer_poster.jpg" alt="MAARCO Summer 2024 research poster — Advancements in Multi-Terrain Amphibious Arctic Rover Development" />
+        <figcaption>Summer 2024 — Advancements in Multi-Terrain Amphibious Arctic Rover Development</figcaption>
+      </figure>
+      <figure class="poster-embed">
+        <img src="assets/gcsp_symposium.jpg" alt="4 Helical Drive MAARCO poster — development and testing results" />
+        <figcaption>4 Helical Drive Multi-Terrain Amphibious Arctic Rover — Development and Testing</figcaption>
+      </figure>
     </div>
   </section>
 
