@@ -69,6 +69,9 @@
         mechanism.
       </p>
 
+      <img src="assets/hier_arm_configs_render.jpg" alt="Four-panel render: arm on Go2 quadruped in manipulation, pushing, bracing, and locomotion support configurations"
+           style="width:100%;max-width:720px;border-radius:var(--radius);border:1px solid var(--border);margin:1rem 0 1.5rem;" />
+
       <h3 style="margin-top:1.5rem; font-size:1rem; font-weight:600;">Hardware</h3>
       <ul class="project-list">
         <li>Mostly 3D-printed for rapid iteration; mechanical gripper + parallelogram 4-bar linkage</li>
@@ -87,6 +90,8 @@
         <img src="assets/hier_arm_proto_top.jpg" alt="Transformable arm prototype — top view on workbench" />
         <img src="assets/hier_arm_proto_side.jpg" alt="Transformable arm prototype — side view showing full assembly" />
       </div>
+      <img src="assets/hier_arm_prototype_go2.jpg" alt="Physical transformable arm prototype mounted on Unitree Go2 quadruped body"
+           style="width:100%;max-width:720px;border-radius:var(--radius);border:1px solid var(--border);margin:1rem 0 1.5rem;" />
 
       <h3 style="margin-top:1.5rem; font-size:1rem; font-weight:600;">Control Architecture</h3>
       <p>
@@ -154,6 +159,14 @@
       <h3>System Architecture</h3>
       <img src="assets/hier_system_diagram.png" alt="System diagram: Go2 + Robot Master arm — two controllers, one robot"
            style="width:100%; max-width:900px; border-radius:8px; margin:1rem 0 1.5rem;" />
+
+      <h3>MuJoCo Simulation</h3>
+      <div class="img-row">
+        <img src="assets/hier_arm_sim_cup.jpg" alt="MuJoCo simulation: arm in manipulation mode reaching toward a cup on the ground" />
+        <img src="assets/hier_arm_sim_push.jpg" alt="MuJoCo simulation: arm in pushing/bracing mode against a large box" />
+      </div>
+      <img src="assets/hier_arm_workspace.jpg" alt="3D arm workspace scatter plot — reachable volume of the end-effector and transition sites across all joint configurations"
+           style="width:100%;max-width:580px;border-radius:var(--radius);border:1px solid var(--border);margin:1rem 0 1.5rem;" />
 
       <h3>Before vs. After — Walking, Arm Still</h3>
       <p>
