@@ -17,22 +17,48 @@
 
   <section id="hero" class="hero-short">
     <div class="hero-inner">
-      <p class="project-eyebrow">Senior Design</p>
-      <h1><!-- Project name --></h1>
-      <p class="tagline"><!-- One-line description --></p>
+      <p class="project-eyebrow">MAE Senior Design — Fall 2025</p>
+      <h1>Non-Destructive Margin of Safety</h1>
+      <p class="tagline">Design, analyze, manufacture, and structurally test a custom assembly at Collins Aerospace</p>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <p class="project-overview"><!-- Project overview --></p>
-
-      <h2>Background</h2>
-      <p><!-- Problem statement / motivation --></p>
+      <p class="project-overview">
+        A four-person team project sponsored by Collins Aerospace. The goal: design a lightweight
+        structural assembly, predict its failure behavior using finite element analysis, manufacture it,
+        and validate the predictions against instrumented physical testing at Collins Aerospace's
+        facility in Raleigh. The project taught the full engineering cycle — from concept to
+        CDR to test — under real aerospace industry constraints.
+        Team: Andrea Basuroski, Liam Brosnahan, Dillon Harris, Tripp Rainey.
+      </p>
 
       <h2>Design</h2>
-      <p><!-- Your design approach --></p>
-      <div class="video-placeholder">[ Video / image placeholder ]</div>
+      <p>
+        The structure is a welded aluminum frame consisting of two parallel beams (back beam
+        0.175" thick, front beam 0.125" thick) spanning 18 inches between two curved leg
+        assemblies, with a central spreader for lateral stiffness. The varying beam thicknesses
+        were chosen to intentionally shift the margin of safety — the thinner front beam is the
+        predicted critical failure location.
+      </p>
+      <div class="img-row">
+        <img src="assets/sd_cad_exploded.jpg" alt="Exploded assembly drawing — back beam, front beam, legs, spreader, and fasteners" />
+        <img src="assets/sd_cad_assembly.jpg" alt="Assembly drawing with orthographic and isometric views showing full structure dimensions" />
+      </div>
+
+      <h2>Finite Element Analysis</h2>
+      <p>
+        Static and dynamic analyses were run in ANSYS to predict strain and stress distributions
+        under the expected loading conditions. The static model (Mechanical) predicted maximum
+        principal elastic strain concentrations at the leg-to-beam interface. The dynamic model
+        (LS-DYNA) tracked stress evolution over a 20-second load application, confirming the
+        critical location and providing the predicted margin of safety.
+      </p>
+      <div class="img-row">
+        <img src="assets/sd_fea_strain.jpg" alt="ANSYS static structural FEA — maximum principal elastic strain colormap" />
+        <img src="assets/sd_fea_stress.jpg" alt="ANSYS LS-DYNA dynamic stress analysis — maximum principal stress over 20s with time history" />
+      </div>
 
       <h2>Structural Testing</h2>
       <p>
@@ -52,7 +78,7 @@
            style="width:100%;max-width:720px;border-radius:var(--radius);border:1px solid var(--border);margin:1rem 0;" />
 
       <h2>Results</h2>
-      <p><!-- Outcomes and results --></p>
+      <p><!-- Outcomes — compare FEA predictions to test measurements, margin of safety --></p>
     </div>
   </section>
 
