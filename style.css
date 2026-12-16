@@ -415,6 +415,32 @@ pre.equation {
   margin-top: 0.4rem;
 }
 
+/* ── Data table ───────────────────────────────────────── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 1.5rem 0;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  background: var(--surface);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.data-table tr:nth-child(even) td {
+  background: rgba(0,0,0,0.015);
+}
+
 /* ── Responsive ───────────────────────────────────────── */
 @media (max-width: 600px) {
   nav ul { gap: 1.2rem; }

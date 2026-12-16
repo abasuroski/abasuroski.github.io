@@ -19,85 +19,141 @@
     <div class="hero-inner">
       <p class="project-eyebrow">Pulsar Search Collaboratory — NSF Citizen Science</p>
       <h1>Crab Pulsar Giant Pulse Research</h1>
-      <p class="tagline">Published October 2024 — one of the largest observation datasets ever collected of the Crab pulsar</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <p class="project-overview">
-        Starting in high school through the Pulsar Search Collaboratory — an NSF-funded
-        citizen science project — I trained to identify pulsars in radio telescope data,
-        then joined a research group led by a WVU graduate student with Penn State faculty
-        advisors. We collected and analyzed radio telescope observations of the Crab pulsar,
-        focusing on giant pulses: bursts at least 10× the magnitude of a typical pulse.
-        The paper was published in October 2024.
-      </p>
+      <p class="tagline">Published in <em>The Astrophysical Journal</em>, October 2024 &mdash; 24,985 giant pulses across 461 days</p>
     </div>
   </section>
 
   <section class="project-section">
     <div class="container">
-      <h2>The Science</h2>
-      <p>
-        Pulsars are a type of neutron star that emit radio waves in highly consistent
-        intervals — essentially cosmic clocks. The Crab pulsar, the remnant of a supernova
-        observed in 1054 AD, is one of the most studied pulsars and is known for
-        producing giant pulses: anomalously bright bursts that arrive unpredictably
-        within the pulse window.
+      <p class="project-overview">
+        Starting in high school through the Pulsar Search Collaboratory (PSC) — an NSF-funded
+        citizen science program run with WVU and the Green Bank Observatory — I trained to identify
+        pulsars in radio telescope data, then joined an active research group conducting a long-term
+        monitoring campaign of the Crab pulsar. I ran daily telescope observations and contributed
+        to the statistical analysis of giant pulse arrival times. The paper was published in October 2024.
       </p>
       <p>
-        Our group collected one of the largest observation datasets ever assembled for
-        the Crab pulsar, examining the statistics, energetics, and arrival properties
-        of these giant pulses.
+        <a class="btn" href="https://doi.org/10.3847/1538-4357/ad6304" target="_blank" rel="noopener">Read the Paper &rarr;</a>
       </p>
-      <img src="assets/astro_crab_nebula.jpg" alt="Hubble Space Telescope image of the Crab Nebula — the remnant of the 1054 AD supernova that produced the Crab pulsar" style="width:100%;max-width:500px;border-radius:var(--radius);display:block;margin:1.5rem auto;" />
     </div>
   </section>
 
   <section class="project-section alt">
     <div class="container">
-      <h2>My Role</h2>
+      <h2>The Science</h2>
       <p>
-        I began as a trained citizen scientist through the PSC in high school, learning
-        to visually identify pulsar signatures in raw telescope data. I then joined the
-        active research group, contributing to data collection and analysis through my
-        freshman year of college, finishing up in 2024.
+        Pulsars are rapidly rotating neutron stars that emit beams of radio waves — essentially
+        cosmic clocks. The Crab pulsar (PSR J0534+2200), the remnant of a supernova observed in
+        1054 AD, is one of the most studied and is known for <strong>giant pulses (GPs)</strong>:
+        sporadic single pulses that are orders of magnitude brighter than its regular emission,
+        with brightness temperatures reaching ~10<sup>41</sup> K.
       </p>
       <p>
-        Observations were taken with the Green Bank Telescope (GBT) in West Virginia —
-        the world's largest fully steerable radio telescope. Raw data files were processed
-        and searched for single-pulse events using PRESTO and custom Python analysis pipelines.
+        A central open question is whether Crab GPs behave like a Poisson process (random,
+        memoryless arrivals) or show clustering in time — as has been found in some fast radio
+        bursts (FRBs). Long-term high-cadence monitoring is the only way to test these hypotheses
+        statistically. Our campaign produced 24,985 GPs from 88 hours of observations spread over
+        461 days, one of the largest GP datasets assembled.
       </p>
-      <img src="assets/astro_gbt.jpg" alt="Green Bank Telescope, Green Bank WV — instrument used for Crab pulsar observations" style="width:100%;max-width:580px;border-radius:var(--radius);border:1px solid var(--border);display:block;margin:1.5rem 0;" />
-      <h3>Reading Single-Pulse Plots</h3>
-      <p>
-        The core analysis task was visually inspecting single-pulse plots (SPPs) like the one below.
-        Each plot shows candidate pulses extracted from a few minutes of observation time.
-        Real pulses cluster at a consistent dispersion measure (DM) — the smearing of the signal
-        by the interstellar medium — while radio-frequency interference (RFI) appears at DM ≈ 0
-        or is scattered across all DMs. Giant pulses stand out as high signal-to-noise events
-        tightly clustered at the Crab's known DM of ~56.8 pc cm⁻³.
-      </p>
-      <img src="assets/astro_spp_labels.jpg" alt="Annotated single-pulse plot showing Plot Header, Number of Pulses Histogram, DM Histogram, S/N Histogram, and DM Subplot" style="width:100%;max-width:720px;border-radius:var(--radius);border:1px solid var(--border);display:block;margin:1.5rem 0;" />
+      <div class="img-row">
+        <figure>
+          <img src="assets/astro_crab_nebula.jpg" alt="Hubble Space Telescope image of the Crab Nebula — remnant of the 1054 AD supernova">
+          <figcaption>The Crab Nebula — Hubble Space Telescope composite. The Crab pulsar is the left of the two bright stars at the nebula's center.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/astro_fig1_pulse_rates.png" alt="Figure 1 from Doskoch et al. 2024 — Crab giant pulse rates from the observing campaign, showing mean rate of 4.73 pulses/min with heavy stochastic variability">
+          <figcaption>Fig. 1 from Doskoch et al. (2024): Crab GP rates across the full 461-day campaign. The dashed line shows the mean (4.73 pulses min<sup>−1</sup>). Heavy variation is due to refractive scintillation in the interstellar medium.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
   <section class="project-section">
     <div class="container">
-      <h2>Reflection</h2>
+      <h2>My Contribution</h2>
+
+      <h3>Running the Telescope Observations</h3>
       <p>
-        Although astrophysics isn't my primary field, this project sparked an interest
-        in developing the tools that enable scientific advancement — particularly optical
-        and radio telescopes, which are deeply mechanical engineering problems. It also
-        gave me my first serious exposure to Python and data analysis workflows that I
-        continue to use today.
+        Through the PSC, I was trained to operate the <strong>20 m telescope at the Green Bank
+        Observatory</strong> remotely and to visually inspect the resulting single-pulse plots (SPPs).
+        I ran daily ~30-minute observations of the Crab pulsar at a center frequency of 1.55 GHz
+        using the telescope's L-band receiver paired with the CYBORG backend (288 MHz bandwidth,
+        1024 frequency channels, 1.04 ms time resolution). Observations were scheduled to track
+        the Crab near zenith for a consistent line-of-sight through the atmosphere. The campaign
+        ran from April 2022 through July 2023.
+      </p>
+      <div class="img-row">
+        <figure>
+          <img src="assets/astro_gbt.jpg" alt="Green Bank Observatory, Green Bank WV — site of the 20 m telescope used for Crab pulsar monitoring">
+          <figcaption>Green Bank Observatory, Green Bank, WV — site of the 20 m telescope used for this campaign. The larger structure visible is the 100 m GBT.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/astro_spp_labels.jpg" alt="Annotated single-pulse plot (SPP) showing plot header, DM histogram, S/N histogram, and DM subplot panels">
+          <figcaption>Annotated single-pulse plot: each point in the DM subplot represents a candidate pulse. Real GPs cluster at the Crab's DM of ~56.8 pc cm<sup>−3</sup>; RFI appears at DM ≈ 0.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Section 8 — Wait Time Analysis</h3>
+      <p>
+        My primary analysis contribution was <strong>Section 8: Wait Times</strong> — testing whether
+        Crab GPs follow a Poisson process by fitting a Weibull distribution to the inter-pulse
+        arrival times within each observation.
+      </p>
+      <p>
+        A Poisson process produces exponentially distributed wait times. Some single-pulse sources
+        like FRB 121102 instead show clustering, well described by a Weibull distribution with
+        shape parameter k &lt; 1. I applied the Bayesian method of Oppermann et al. (2018) to
+        derive posterior distributions of k and the pulse rate r for each of the 176 observations.
+      </p>
+
+      <div class="img-row">
+        <figure>
+          <img src="assets/astro_fig10_weibull.png" alt="Figure 10 from Doskoch et al. 2024 — Bayesian means of Weibull shape parameter k versus pulse rate r for each observation. Points cluster near k=1 (Poisson).">
+          <figcaption>Fig. 10: Weibull shape parameter k vs. pulse rate for each observation. The vast majority cluster near k = 1 (exponential/Poisson), indicating no significant clustering.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/astro_fig11_wait_snr.png" alt="Figure 11 from Doskoch et al. 2024 — Mean wait time between giant pulses as a function of GP SNR, showing no significant correlation">
+          <figcaption>Fig. 11: Mean wait time between GPs as a function of pulse SNR. No significant correlation — Pearson r = −0.09, Spearman ρ = 0.17.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Results</h3>
+      <ul>
+        <li><strong>69.3%</strong> of observations were consistent with k = 1 within 1σ uncertainty.</li>
+        <li><strong>97.7%</strong> were consistent within 2σ — confirming that Crab GPs are well-described by a Poisson process, with no evidence of the clustering seen in FRBs like FRB 121102.</li>
+        <li>No significant correlation between pulse intensity and time until the next pulse (r = −0.09), ruling out intensity-dependent burst clustering.</li>
+        <li>Four outlier observations were attributed to RFI contamination, not intrinsic clustering.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Other Campaign Findings</h2>
+      <p>
+        The broader paper also established the refractive scintillation timescale for the Crab
+        at 1.55 GHz (τ<sub>RISS</sub> ≈ 2.85 days from GP rates), consistent with the
+        f<sup>−2.2</sup> power law expected from Kolmogorov ISM turbulence. The team found
+        no evidence for periodicity in GP rates analogous to the 16.35-day cycle in FRB 180916
+        or the ~160-day cycle in FRB 121102.
+      </p>
+      <p>
+        The campaign also caught an anomalous increase in GP rate in early December 2022 —
+        the highest rates observed during the entire campaign — followed by an exponential
+        decay to typical levels over ~2 weeks. The cause remains unexplained; possibilities
+        include an extreme scattering event in the ISM or a glitch-related enhancement,
+        though no Crab glitch was reported near that time.
+      </p>
+      <p>
+        <a class="btn" href="https://doi.org/10.3847/1538-4357/ad6304" target="_blank" rel="noopener">Doskoch et al. 2024, ApJ 973:87 &rarr;</a>
       </p>
     </div>
   </section>
 
   <footer>
-    <p>&copy; 2026 Andrea Basuroski</p>
+    <div class="container">
+      <p>&copy; 2026 Andrea Basuroski &mdash; <a href="index.html">Home</a></p>
+    </div>
   </footer>
 
 </body>
