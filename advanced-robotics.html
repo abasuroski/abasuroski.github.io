@@ -17,93 +17,197 @@
 
   <section id="hero" class="hero-short">
     <div class="hero-inner">
-      <p class="project-eyebrow">MAE 589: Advanced Robotics — Final Project</p>
-      <h1>Control &amp; Simulation of a Transformable Robotic Arm</h1>
-      <p class="tagline">MuJoCo simulation framework for a 4-DOF reconfigurable arm on a Unitree Go2 quadruped</p>
+      <p class="project-eyebrow">ECE 591: Advanced Robotics — Final Project</p>
+      <h1>Extending SMART-LLM to Multi-Robot Planning in an Unknown Maze</h1>
+      <p class="tagline">ROS 2 / Gazebo simulation with TurtleBot3 robots navigating switch-gated mazes using an LLM planner vs. a conventional greedy planner</p>
     </div>
   </section>
 
   <section>
     <div class="container">
       <p class="project-overview">
-        Reconfigurable robotic arms provide enhanced versatility for loco-manipulation tasks
-        without increasing system complexity. This project developed a control simulation
-        framework in MuJoCo for a custom 4-DOF transformable arm designed for integration
-        with a quadruped, with two distinct operating configurations.
+        SMART-LLM is a hierarchical multi-robot task planning framework that uses a large language model
+        to decompose high-level goals and assign subtasks across a robot team. This project
+        extended the original ROS 1 implementation to ROS 2 Jazzy and Gazebo Harmonic, then
+        tested it against a conventional greedy planner across five progressively complex maze
+        environments requiring cooperation, replanning, and simultaneous coordination.
+        Team: Andrea Basuroski, William Hansen, Biswash Khatiwada.
       </p>
     </div>
   </section>
 
   <section class="project-section">
     <div class="container">
-      <h2>Background</h2>
-
-      <h3>Loco-Manipulation</h3>
-      <p>
-        Loco-manipulation of quadrupeds is a growing area in robotics, spanning a range of
-        approaches in complexity:
-      </p>
-      <ul class="project-list">
-        <li>Using the robot body itself to push objects</li>
-        <li>Using legs as manipulators — with or without attached mechanisms</li>
-        <li>Mounting dedicated manipulators for object handling and active stability control</li>
-        <li>Planar 4-bar linkages in custom robotic legs, which can double as manipulators when the robot is inverted</li>
-      </ul>
-
-      <h3>Transformable Manipulators</h3>
-      <p>
-        While most commercial arms use simple kinematic chains suited to industrial environments,
-        recent research has focused on arms that adapt their structure to the task at hand.
-        Notable examples include the Prismatic-Bending Transformable (PBT) Joint for
-        increased dexterity, origami-inspired tendon-driven mechanisms, self-releasable
-        modular designs that change DOFs and reach on demand, and Deployable Kinematic Chains
-        (DKCs) that fold, unfold, and reassign joint roles dynamically.
-      </p>
-
-      <h3>Motivation</h3>
-      <p>
-        This work builds on Lee et al.'s roller-bar system, which allows a quadruped to
-        seamlessly transition between levels of a distillation column. To increase practical
-        utility, a parallelogram 4-bar linkage and gripper were added, enabling the same arm
-        to also pick up small objects and perform precise actions such as button pressing —
-        without adding a separate manipulator.
-      </p>
+      <h2>Demo Video</h2>
+      <p>All 30 trials across both planners and all five maze environments.</p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/dDu-Lok9Pwgg" title="SMART-LLM Multi-Robot Maze Planning" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
     </div>
   </section>
 
   <section class="project-section alt">
     <div class="container">
-      <h2>Arm Design</h2>
+      <h2>System Architecture</h2>
       <p>
-        The arm has two configurations:
+        The simulation environment consists of TurtleBot3 robots (uniquely colored for identification),
+        colored floor switches, and lift gates. A robot that drives over a switch with a matching color
+        opens the corresponding gate, allowing other robots — or itself — to pass through.
       </p>
+      <img src="assets/arob_maze_overview.png" alt="Maze overview showing robots, switches, and gates" style="width:100%;max-width:720px;border-radius:var(--radius);border:1px solid var(--border);" />
+      <p style="margin-top:1.5rem;">The software stack has three main components:</p>
       <ul class="project-list">
-        <li><strong>Manipulator mode</strong> — parallelogram linkage deploys the gripper for fine manipulation of small objects</li>
-        <li><strong>Roller bar mode</strong> — gripper retracts, the roller bar extends for pushing large obstacles or supporting locomotion</li>
+        <li><strong>Switch Manager</strong> — monitors floor contact between robots and switches; updates gate states in the shared world model</li>
+        <li><strong>Executor</strong> — translates high-level task assignments (e.g., "Robot 1 go to switch A") into Nav2 navigation goals and waits for completion; handles replanning triggers</li>
+        <li><strong>Planner</strong> — either the LLM-based SMART-LLM or a conventional greedy planner; receives current world state and returns an ordered task list for each robot</li>
       </ul>
+      <h3>SMART-LLM Planner</h3>
       <p>
-        The kinematic chain has 4 DOF: 3 revolute joints and 1 prismatic joint (lead screw).
-        The transforming section uses a closed-chain mechanism with 8 links connected through
-        the lead screw.
+        SMART-LLM queries Google Gemini with the current world state (robot positions, switch locations,
+        gate states, task history) and a structured prompt that enforces a JSON output schema.
+        A validator checks each returned plan for logical consistency before it is executed — roughly
+        13–15% of LLM-generated plans were rejected and re-queried in our experiments. Each planning
+        call takes approximately 3–4 seconds.
       </p>
-      <div class="video-placeholder">[ CAD / prototype photo placeholder ]</div>
+      <h3>Conventional Greedy Planner</h3>
+      <p>
+        The conventional planner solves the same assignment problem without an LLM: it iterates over
+        unresolved tasks and assigns each to the nearest available robot, breaking ties by robot index.
+        Planning latency is under 1 ms.
+      </p>
+      <h3 style="margin-top:1.5rem;">Gate Demo</h3>
+      <img src="assets/arob_gate_demo.gif" alt="GIF showing a robot activating a floor switch to open a lift gate" style="width:100%;max-width:580px;border-radius:var(--radius);border:1px solid var(--border);" />
     </div>
   </section>
 
   <section class="project-section">
     <div class="container">
-      <h2>Simulation</h2>
-      <p><!-- Describe your MuJoCo simulation setup and results --></p>
-      <div class="video-placeholder">[ Simulation demo video placeholder ]</div>
-      <div class="video-placeholder">[ Results / controller plots placeholder ]</div>
+      <h2>Test Mazes</h2>
+      <p>
+        Five maze environments were designed to test different aspects of multi-robot coordination,
+        ranging from a simple baseline to scenarios requiring simultaneous cooperation and multi-route
+        reasoning. Each planner was run three times on each maze.
+      </p>
+
+      <h3>E1 — Basic</h3>
+      <p>Two robots, one route each, no cooperation required. Establishes a baseline completion time.</p>
+      <img src="assets/arob_e1_basic.png" alt="E1 Basic maze" style="width:100%;max-width:500px;border-radius:var(--radius);border:1px solid var(--border);" />
+
+      <h3 style="margin-top:1.5rem;">E2 — Reallocation</h3>
+      <p>One robot becomes blocked mid-task; the other must be reallocated to cover the blocked path.</p>
+      <img src="assets/arob_e2_reallocation.png" alt="E2 Reallocation maze" style="width:100%;max-width:500px;border-radius:var(--radius);border:1px solid var(--border);" />
+
+      <h3 style="margin-top:1.5rem;">E3 — Disruption</h3>
+      <p>A gate opens unexpectedly during execution, requiring the active plan to be revised.</p>
+      <img src="assets/arob_e3_disruption.png" alt="E3 Disruption maze" style="width:100%;max-width:500px;border-radius:var(--radius);border:1px solid var(--border);" />
+
+      <h3 style="margin-top:1.5rem;">E4 — Cooperation</h3>
+      <p>Two robots must activate two switches simultaneously to open a gate that neither can pass alone.</p>
+      <img src="assets/arob_e4_cooperation.png" alt="E4 Cooperation maze" style="width:100%;max-width:500px;border-radius:var(--radius);border:1px solid var(--border);" />
+
+      <h3 style="margin-top:1.5rem;">E5 — Multi-Route</h3>
+      <p>Multiple valid paths exist; the planner must reason about which route assignment is globally optimal.</p>
+      <div class="img-row">
+        <img src="assets/arob_e5_multiroute.png" alt="E5 Multi-route maze top view" />
+        <img src="assets/arob_e5_gazebo.png" alt="E5 Multi-route maze in Gazebo" />
+      </div>
     </div>
   </section>
 
   <section class="project-section alt">
     <div class="container">
-      <h2>Controller</h2>
-      <p><!-- Describe the control architecture and what you tested --></p>
-      <div class="video-placeholder">[ Controller demo placeholder ]</div>
+      <h2>Results</h2>
+      <p>
+        Both planners achieved a 3/3 success rate on E1–E4. E5 exposed the LLM's limitations:
+        it succeeded only 2/3 runs and was nearly twice as slow as the conventional planner when it did succeed.
+      </p>
+
+      <table style="width:100%;border-collapse:collapse;margin-top:1rem;font-size:0.95rem;">
+        <thead>
+          <tr style="border-bottom:2px solid var(--border);">
+            <th style="text-align:left;padding:0.5rem 0.75rem;">Scenario</th>
+            <th style="text-align:center;padding:0.5rem 0.75rem;">LLM success</th>
+            <th style="text-align:center;padding:0.5rem 0.75rem;">LLM time (s)</th>
+            <th style="text-align:center;padding:0.5rem 0.75rem;">Conv. success</th>
+            <th style="text-align:center;padding:0.5rem 0.75rem;">Conv. time (s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:0.5rem 0.75rem;">E1 Basic</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">3/3</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">50.7 ± 3.5</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">3/3</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">71.2 ± 2.8</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:0.5rem 0.75rem;">E2 Reallocation</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">3/3</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">72.8 ± 5.1</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">3/3</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">56.3 ± 3.2</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:0.5rem 0.75rem;">E3 Disruption</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">3/3</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">61.4 ± 4.3</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">3/3</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">68.9 ± 3.8</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:0.5rem 0.75rem;">E4 Cooperation</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">3/3</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">95.3 ± 6.2</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">3/3</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">94.1 ± 4.1</td>
+          </tr>
+          <tr>
+            <td style="padding:0.5rem 0.75rem;">E5 Multi-route</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;color:var(--muted);">2/3</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;color:var(--muted);">363.2 ± 14.3</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">3/3</td>
+            <td style="text-align:center;padding:0.5rem 0.75rem;">189.9 ± 3.8</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:2rem;">Discussion</h3>
+      <p>
+        SMART-LLM showed a clear advantage in scenarios requiring flexible replanning and
+        spatial reasoning (E1, E3), where its ability to reason about context beat the greedy
+        heuristic despite the 3–4 second planning overhead. On E4 (simultaneous cooperation),
+        both approaches performed identically — the cooperation constraint was simple enough
+        for the greedy planner to infer, but complex enough that the LLM didn't waste cycles
+        on suboptimal approaches.
+      </p>
+      <p>
+        E5 revealed where LLM planning breaks down: in a fully open maze with many valid routes,
+        the LLM occasionally committed to a globally suboptimal plan early and failed to escape it,
+        while the greedy planner's local heuristic happened to explore more paths. The 13–15%
+        invalid-plan rate also compounded at scale — each re-query added 3–4 seconds and increased
+        the probability of a cascade failure.
+      </p>
+      <p>
+        The takeaway is that LLM planners are worth the latency cost when scenarios require
+        multi-step logical reasoning or task-level context, but are outperformed by classical
+        methods in high-branching environments where fast, reliable replanning matters more than
+        sophisticated initial reasoning.
+      </p>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
+      <h2>My Contributions</h2>
+      <ul class="project-list">
+        <li><strong>SMART-LLM porting (100%)</strong> — migrated the original SMART-LLM framework from ROS 1 to ROS 2 Jazzy, updating all publishers/subscribers, service interfaces, and the Gemini API integration</li>
+        <li><strong>Navigation and task execution (100%)</strong> — built the executor node that translates planner output into Nav2 action goals and monitors completion; integrated replanning triggers on task failure or world-state change</li>
+        <li><strong>Replanning loop (50%)</strong> — co-designed the event-driven replanning pipeline with Biswash Khatiwada</li>
+        <li><strong>Experiment trials and testing</strong> — ran and recorded experiment sessions; contributed to the plan validator and testing framework</li>
+      </ul>
+      <p>
+        Repo: <a href="https://github.com/b-is-wash-k/Final_project_591_Gao" target="_blank" rel="noopener">github.com/b-is-wash-k/Final_project_591_Gao</a>
+      </p>
     </div>
   </section>
 
