@@ -87,12 +87,13 @@
         <li><strong>M2 / M3</strong> — CubeMars AK70 × 2 (shoulder and elbow)</li>
         <li><strong>M4</strong> — CubeMars AK40 through a 1.25:1 gear pair (wrist / 4-bar linkage driver)</li>
         <li>M4 drives a passive 4-bar linkage through joint equalities in the MuJoCo model; the 6 follower joints move kinematically with M4</li>
-        <li>MG995 servos × 3 for the end effector</li>
+        <li>MG995 servos × 3 for the end effector, driven by a stepper motor with a buck converter for voltage regulation</li>
         <li>STM32 Nucleo + Waveshare CAN shield as the serial-to-CAN bridge (1 Mbaud UART)</li>
       </ul>
       <div class="img-row">
         <img src="assets/hier_nucleo.jpg" alt="STM32 Nucleo-F303RE microcontroller — serial-to-CAN bridge" />
         <img src="assets/hier_can_shield.jpg" alt="Waveshare RS485/CAN shield mounted on the STM32 Nucleo" />
+        <img src="assets/hier_buck_converter.jpg" alt="Buck converter for stepper motor voltage regulation" />
         <img src="assets/hier_arm_cad_wheels.png" alt="Transformable arm CAD render — wheel locomotion support mode" />
       </div>
       <div class="img-row">
