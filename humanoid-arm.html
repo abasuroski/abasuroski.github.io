@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Humanoid Arm — Andrea Basuroski</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a class="nav-name" href="index.html">Andrea Basuroski</a>
+    <ul>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero" class="hero-short">
+    <div class="hero-inner">
+      <p class="project-eyebrow">Research — HIER Lab, NC State (Advisor: Dr. Jaemin Lee)</p>
+      <h1>Humanoid Arm</h1>
+      <p class="tagline">Open-source adaptation — mechanical redesign for 3D printing and custom motors</p>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
+      <p class="project-overview">
+        This project started from an open-source humanoid arm design and involved adapting it
+        substantially for the HIER Lab's hardware and requirements. The goal is a robot arm suitable
+        for humanoid locomotion tasks — reaching, bracing, and interacting with the environment at
+        specific heights and distances.
+      </p>
+    </div>
+  </section>
+
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Motor Adaptation</h2>
+      <p>
+        The original design assumed specific commercial motors. I re-engineered the mounting geometry
+        and joint interfaces to fit a different motor set while preserving the kinematic structure —
+        bearing seats, fastener patterns, and shaft interfaces were all reworked to match the
+        replacement actuators without changing the overall link arrangement.
+      </p>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
+      <h2>Manufacturability for 3D Printing</h2>
+      <p>
+        A major focus was making the design actually printable. The original parts had tolerances
+        and geometries that worked in metal but failed when 3D printed — thin walls that cracked
+        under joint loads, bearing seats that couldn't hold press-fit inserts, and fastener geometry
+        that stripped out of plastic.
+      </p>
+      <p>
+        I reworked wall thicknesses, bearing seat geometry, and fastener interfaces so the assembly
+        is rigid enough to hold its own weight and handle joint loads without flex or creep during
+        operation.
+      </p>
+    </div>
+  </section>
+
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Link Length Tuning</h2>
+      <p>
+        I adjusted link lengths to meet reach and workspace requirements for different humanoid
+        locomotion tasks. The arm needs to interact with the environment at specific heights and
+        distances depending on the task, which drove iteration on the upper arm, forearm, and
+        wrist proportions to hit the required workspace envelope.
+      </p>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
+      <h2>Demo</h2>
+      <div class="video-placeholder">[ Humanoid arm video — coming soon ]</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Andrea Basuroski &mdash; <a href="index.html">Home</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
