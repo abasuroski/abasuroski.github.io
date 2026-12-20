@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>First Year Design — Andrea Basuroski</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>First Year Design | Andrea Basuroski</title>
+  <meta name="description" content="An AI-powered animatronic that tells you whether it&#x27;s a red flag or a green flag" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="First Year Design | Andrea Basuroski" />
+  <meta property="og:description" content="An AI-powered animatronic that tells you whether it&#x27;s a red flag or a green flag" />
+  <meta property="og:image" content="https://abasuroski.github.io/assets/thumbs/e101.jpg" />
+  <meta property="og:url" content="https://abasuroski.github.io/first-year-design.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -17,25 +27,98 @@
 
   <section id="hero" class="hero-short">
     <div class="hero-inner">
-      <p class="project-eyebrow">First Year Design</p>
-      <h1><!-- Project name --></h1>
-      <p class="tagline"><!-- One-line description --></p>
+      <p class="project-eyebrow">First Year Design · NC State E101</p>
+      <h1>Eddie the Flag-Bearing Bear</h1>
+      <p class="tagline">An AI-powered animatronic that tells you whether it's a red flag or a green flag</p>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <p class="project-overview"><!-- Project overview --></p>
+      <p class="project-overview">
+        For our first-year engineering design project, a team of four built an animatronic
+        teddy bear named Eddie. A user types a question about a situation into a computer,
+        and Eddie answers by raising a red flag or a green flag in either hand. The
+        responses come from the OpenAI API, and an Arduino drives the arm motors to match.
+        The project ran from February to April, and we followed the engineering design
+        process: Ask, Imagine, Plan, Create, Improve.
+      </p>
+    </div>
+  </section>
 
-      <h2>The Problem</h2>
-      <p><!-- What you were tasked with solving --></p>
+  <section class="project-section">
+    <div class="container">
+      <h2>Ask &amp; Imagine</h2>
+      <p>
+        We started by researching the history of animatronics. Film productions like
+        <em>Jurassic Park</em> made them famous for special effects, and entertainment
+        venues and games like Chuck E. Cheese and <em>Five Nights at Freddy's</em> made
+        them popular. We wanted ours to be entertaining but personal, so we made it
+        respond to users' questions with artificial intelligence. The brainstorm happened
+        just before Valentine's Day, and that's where the idea came from: an animatronic
+        that gives relationship advice. A teddy bear fit the theme. It's approachable,
+        comforting, and associated with endearing feelings.
+      </p>
+    </div>
+  </section>
 
-      <h2>Our Solution</h2>
-      <p><!-- What you built / designed --></p>
-      <div class="video-placeholder">[ Video / image placeholder ]</div>
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Plan &amp; Design</h2>
+      <p>
+        Eddie is a flag-bearer: each arm holds a flag. When someone describes a potential
+        partner's behavior or trait, the bear raises the matching motor-driven arm. The
+        biggest challenge we saw coming was getting the AI responses into the animatronic
+        and making sure the motion always matched the answer the program gave. We designed
+        an internal endoskeleton in Fusion 360 to fit inside a recycled teddy bear plush.
+        It uses custom wooden supports for the frame, 3D-printed motor mounts, and
+        3D-printed arms.
+      </p>
+      <div class="img-row">
+        <figure>
+          <img loading="lazy" src="assets/e101_cad.jpg" alt="Fusion 360 CAD of the bear endoskeleton with motor-driven arms holding red and green flags" />
+          <figcaption>Endoskeleton CAD in Fusion 360: wooden frame, 3D-printed motor mounts and arms</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/e101_prototype_photos.jpg" alt="Collage of the build: the teddy bear plush, the endoskeleton and Arduino inside the bear, the electronics box, and a 3D-printed arm test" />
+          <figcaption>The build, from plush to endoskeleton and electronics</figcaption>
+        </figure>
+      </div>
+      <h3>Hardware</h3>
+      <ul class="project-list">
+        <li>2 DC motors, one per arm, driven by an Arduino on a breadboard and powered by batteries</li>
+        <li>Custom wooden supports forming the endoskeleton frame</li>
+        <li>3D-printed motor supports and arms</li>
+        <li>Dowels for flag poles (lightweight), red and green fabric flags, hot glue</li>
+        <li>Total spend: about $20, on batteries and OpenAI API credits. The other materials came from the engineering lab, the makerspace, and our own supplies.</li>
+      </ul>
+    </div>
+  </section>
 
-      <h2>Outcome</h2>
-      <p><!-- Results, presentation, what you took away from it --></p>
+  <section class="project-section">
+    <div class="container">
+      <h2>Create &amp; Improve</h2>
+      <p>
+        We built the endoskeleton and programmed the AI responses along with the motor
+        functions that go with them. Then we put the endoskeleton inside the bear, stuffed
+        it back out for appearance, and added a weight at the base for stability. Finally,
+        we tested the motor motions against the program's responses.
+      </p>
+      <p>
+        Building it taught us something the CAD didn't: the models looked great, but the
+        endoskeleton was a little too small for the internal components. Some parts stuck
+        out, so we did a quick redesign and gave Eddie a clothing accessory to cover them.
+      </p>
+    </div>
+  </section>
+
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Poster</h2>
+      <figure class="poster-embed">
+        <img loading="lazy" src="assets/e101_poster.jpg" alt="E101 project poster: Eddie the Flag-Bearing Bear, with timeline, budget, materials, and engineering design process" />
+        <figcaption>E101 project poster</figcaption>
+      </figure>
     </div>
   </section>
 

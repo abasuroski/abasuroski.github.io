@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Advanced Robotics — Andrea Basuroski</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Advanced Robotics | Andrea Basuroski</title>
+  <meta name="description" content="ROS 2 / Gazebo simulation with TurtleBot3 robots navigating switch-gated mazes using an LLM planner vs. a conventional greedy planner" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Advanced Robotics | Andrea Basuroski" />
+  <meta property="og:description" content="ROS 2 / Gazebo simulation with TurtleBot3 robots navigating switch-gated mazes using an LLM planner vs. a conventional greedy planner" />
+  <meta property="og:image" content="https://abasuroski.github.io/assets/thumbs/arob.jpg" />
+  <meta property="og:url" content="https://abasuroski.github.io/advanced-robotics.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -17,7 +27,7 @@
 
   <section id="hero" class="hero-short">
     <div class="hero-inner">
-      <p class="project-eyebrow">ECE 591: Advanced Robotics — Final Project</p>
+      <p class="project-eyebrow">ECE 591: Advanced Robotics, Final Project</p>
       <h1>Extending SMART-LLM to Multi-Robot Planning in an Unknown Maze</h1>
       <p class="tagline">ROS 2 / Gazebo simulation with TurtleBot3 robots navigating switch-gated mazes using an LLM planner vs. a conventional greedy planner</p>
     </div>
@@ -31,41 +41,41 @@
         extended the original ROS 1 implementation to ROS 2 Jazzy and Gazebo Harmonic, then
         tested it against a conventional greedy planner across five progressively complex maze
         environments requiring cooperation, replanning, and simultaneous coordination.
-        Team: Andrea Basuroski, William Hansen, Biswash Khatiwada.
+        Three-person student team project.
       </p>
-    </div>
-  </section>
-
-  <section class="project-section">
-    <div class="container">
-      <h2>Demo Video</h2>
-      <p>All 30 trials across both planners and all five maze environments.</p>
-      <div class="video-embed">
-        <iframe src="https://www.youtube.com/embed/dDu-Lok9Pwgg" title="SMART-LLM Multi-Robot Maze Planning" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
     </div>
   </section>
 
   <section class="project-section alt">
     <div class="container">
+      <h2>Demo Video</h2>
+      <p>All 30 trials across both planners and all five maze environments.</p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/dDuLok9Pwgg?si=E0D7azlt-or5M68x" title="SMART-LLM multi-robot maze planning" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
       <h2>System Architecture</h2>
       <p>
         The simulation environment consists of TurtleBot3 robots (uniquely colored for identification),
         colored floor switches, and lift gates. A robot that drives over a switch with a matching color
-        opens the corresponding gate, allowing other robots — or itself — to pass through.
+        opens the corresponding gate, allowing other robots (or itself) to pass through.
       </p>
-      <img src="assets/arob_maze_overview.png" alt="Maze overview showing robots, switches, and gates" style="width:100%;max-width:720px;border-radius:var(--radius);border:1px solid var(--border);" />
+      <img loading="lazy" src="assets/arob_maze_overview.png" alt="Maze overview showing robots, switches, and gates" style="width:100%;max-width:720px;border-radius:var(--radius);border:1px solid var(--border);" />
       <p style="margin-top:1.5rem;">The software stack has three main components:</p>
       <ul class="project-list">
-        <li><strong>Switch Manager</strong> — monitors floor contact between robots and switches; updates gate states in the shared world model</li>
-        <li><strong>Executor</strong> — translates high-level task assignments (e.g., "Robot 1 go to switch A") into Nav2 navigation goals and waits for completion; handles replanning triggers</li>
-        <li><strong>Planner</strong> — either the LLM-based SMART-LLM or a conventional greedy planner; receives current world state and returns an ordered task list for each robot</li>
+        <li><strong>Switch Manager:</strong> monitors floor contact between robots and switches; updates gate states in the shared world model</li>
+        <li><strong>Executor:</strong> translates high-level task assignments (e.g., "Robot 1 go to switch A") into Nav2 navigation goals and waits for completion; handles replanning triggers</li>
+        <li><strong>Planner:</strong> either the LLM-based SMART-LLM or a conventional greedy planner; receives current world state and returns an ordered task list for each robot</li>
       </ul>
       <h3>SMART-LLM Planner</h3>
       <p>
         SMART-LLM queries Google Gemini with the current world state (robot positions, switch locations,
         gate states, task history) and a structured prompt that enforces a JSON output schema.
-        A validator checks each returned plan for logical consistency before it is executed — roughly
+        A validator checks each returned plan for logical consistency before it is executed. Roughly
         13–15% of LLM-generated plans were rejected and re-queried in our experiments. Each planning
         call takes approximately 3–4 seconds.
       </p>
@@ -76,11 +86,11 @@
         Planning latency is under 1 ms.
       </p>
       <h3 style="margin-top:1.5rem;">Gate Demo</h3>
-      <img src="assets/arob_gate_demo.gif" alt="GIF showing a robot activating a floor switch to open a lift gate" style="width:100%;max-width:580px;border-radius:var(--radius);border:1px solid var(--border);" />
+      <img loading="lazy" src="assets/arob_gate_demo.gif" alt="GIF showing a robot activating a floor switch to open a lift gate" style="width:100%;max-width:580px;border-radius:var(--radius);border:1px solid var(--border);" />
     </div>
   </section>
 
-  <section class="project-section">
+  <section class="project-section alt">
     <div class="container">
       <h2>Test Mazes</h2>
       <p>
@@ -89,32 +99,32 @@
         reasoning. Each planner was run three times on each maze.
       </p>
 
-      <h3>E1 — Basic</h3>
+      <h3>E1: Basic</h3>
       <p>Two robots, one route each, no cooperation required. Establishes a baseline completion time.</p>
-      <img src="assets/arob_e1_basic.png" alt="E1 Basic maze" style="width:100%;max-width:500px;border-radius:var(--radius);border:1px solid var(--border);" />
+      <img loading="lazy" src="assets/arob_e1_basic.png" alt="E1 Basic maze" style="width:100%;max-width:500px;border-radius:var(--radius);border:1px solid var(--border);" />
 
-      <h3 style="margin-top:1.5rem;">E2 — Reallocation</h3>
+      <h3 style="margin-top:1.5rem;">E2: Reallocation</h3>
       <p>One robot becomes blocked mid-task; the other must be reallocated to cover the blocked path.</p>
-      <img src="assets/arob_e2_reallocation.png" alt="E2 Reallocation maze" style="width:100%;max-width:500px;border-radius:var(--radius);border:1px solid var(--border);" />
+      <img loading="lazy" src="assets/arob_e2_reallocation.png" alt="E2 Reallocation maze" style="width:100%;max-width:500px;border-radius:var(--radius);border:1px solid var(--border);" />
 
-      <h3 style="margin-top:1.5rem;">E3 — Disruption</h3>
+      <h3 style="margin-top:1.5rem;">E3: Disruption</h3>
       <p>A gate opens unexpectedly during execution, requiring the active plan to be revised.</p>
-      <img src="assets/arob_e3_disruption.png" alt="E3 Disruption maze" style="width:100%;max-width:500px;border-radius:var(--radius);border:1px solid var(--border);" />
+      <img loading="lazy" src="assets/arob_e3_disruption.png" alt="E3 Disruption maze" style="width:100%;max-width:500px;border-radius:var(--radius);border:1px solid var(--border);" />
 
-      <h3 style="margin-top:1.5rem;">E4 — Cooperation</h3>
+      <h3 style="margin-top:1.5rem;">E4: Cooperation</h3>
       <p>Two robots must activate two switches simultaneously to open a gate that neither can pass alone.</p>
-      <img src="assets/arob_e4_cooperation.png" alt="E4 Cooperation maze" style="width:100%;max-width:500px;border-radius:var(--radius);border:1px solid var(--border);" />
+      <img loading="lazy" src="assets/arob_e4_cooperation.png" alt="E4 Cooperation maze" style="width:100%;max-width:500px;border-radius:var(--radius);border:1px solid var(--border);" />
 
-      <h3 style="margin-top:1.5rem;">E5 — Multi-Route</h3>
+      <h3 style="margin-top:1.5rem;">E5: Multi-Route</h3>
       <p>Multiple valid paths exist; the planner must reason about which route assignment is globally optimal.</p>
       <div class="img-row">
-        <img src="assets/arob_e5_multiroute.png" alt="E5 Multi-route maze top view" />
-        <img src="assets/arob_e5_gazebo.png" alt="E5 Multi-route maze in Gazebo" />
+        <img loading="lazy" src="assets/arob_e5_multiroute.png" alt="E5 Multi-route maze top view" />
+        <img loading="lazy" src="assets/arob_e5_gazebo.png" alt="E5 Multi-route maze in Gazebo" />
       </div>
     </div>
   </section>
 
-  <section class="project-section alt">
+  <section class="project-section">
     <div class="container">
       <h2>Results</h2>
       <p>
@@ -176,7 +186,7 @@
         SMART-LLM showed a clear advantage in scenarios requiring flexible replanning and
         spatial reasoning (E1, E3), where its ability to reason about context beat the greedy
         heuristic despite the 3–4 second planning overhead. On E4 (simultaneous cooperation),
-        both approaches performed identically — the cooperation constraint was simple enough
+        both approaches performed identically. The cooperation constraint was simple enough
         for the greedy planner to infer, but complex enough that the LLM didn't waste cycles
         on suboptimal approaches.
       </p>
@@ -184,7 +194,7 @@
         E5 revealed where LLM planning breaks down: in a fully open maze with many valid routes,
         the LLM occasionally committed to a globally suboptimal plan early and failed to escape it,
         while the greedy planner's local heuristic happened to explore more paths. The 13–15%
-        invalid-plan rate also compounded at scale — each re-query added 3–4 seconds and increased
+        invalid-plan rate also compounded at scale: each re-query added 3–4 seconds and increased
         the probability of a cascade failure.
       </p>
       <p>
@@ -196,17 +206,17 @@
     </div>
   </section>
 
-  <section class="project-section">
+  <section class="project-section alt">
     <div class="container">
       <h2>My Contributions</h2>
       <ul class="project-list">
-        <li><strong>SMART-LLM porting (100%)</strong> — migrated the original SMART-LLM framework from ROS 1 to ROS 2 Jazzy, updating all publishers/subscribers, service interfaces, and the Gemini API integration</li>
-        <li><strong>Navigation and task execution (100%)</strong> — built the executor node that translates planner output into Nav2 action goals and monitors completion; integrated replanning triggers on task failure or world-state change</li>
-        <li><strong>Replanning loop (50%)</strong> — co-designed the event-driven replanning pipeline with Biswash Khatiwada</li>
-        <li><strong>Experiment trials and testing</strong> — ran and recorded experiment sessions; contributed to the plan validator and testing framework</li>
+        <li><strong>SMART-LLM porting (100%):</strong> migrated the original SMART-LLM framework from ROS 1 to ROS 2 Jazzy, updating all publishers/subscribers, service interfaces, and the Gemini API integration</li>
+        <li><strong>Navigation and task execution (100%):</strong> built the executor node that translates planner output into Nav2 action goals and monitors completion; integrated replanning triggers on task failure or world-state change</li>
+        <li><strong>Replanning loop (50%):</strong> co-designed the event-driven replanning pipeline with a teammate</li>
+        <li><strong>Experiment trials and testing:</strong> ran and recorded experiment sessions; contributed to the plan validator and testing framework</li>
       </ul>
       <p>
-        Repo: <a href="https://github.com/b-is-wash-k/Final_project_591_Gao" target="_blank" rel="noopener">github.com/b-is-wash-k/Final_project_591_Gao</a>
+        Repo: <a href="https://github.com/b-is-wash-k/Final_project_591_Gao" target="_blank" rel="noopener">Project repository on GitHub</a>
       </p>
     </div>
   </section>

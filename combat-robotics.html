@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Combat Robotics — Andrea Basuroski</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Combat Robotics | Andrea Basuroski</title>
+  <meta name="description" content="Ring spinner with a custom built-in brushless motor, plastic antweight class" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Combat Robotics | Andrea Basuroski" />
+  <meta property="og:description" content="Ring spinner with a custom built-in brushless motor, plastic antweight class" />
+  <meta property="og:image" content="https://abasuroski.github.io/assets/thumbs/combat.jpg" />
+  <meta property="og:url" content="https://abasuroski.github.io/combat-robotics.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -17,102 +27,144 @@
 
   <section id="hero" class="hero-short">
     <div class="hero-inner">
-      <p class="project-eyebrow">NCSU Battlepack Club</p>
+      <p class="project-eyebrow">NCSU Battlepack Club · Spring 2025</p>
       <h1>Ankle Biter</h1>
-      <p class="tagline">Ring spinner with a custom built-in brushless motor — plastic antweight class</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <p class="project-overview">
-        Battlepack is a combat robotics club my friends and I revived during freshman year.
-        We build robots in teams of 2–3 and compete in regional competitions against other
-        builders and college teams. Ankle Biter is my solo build: a ring spinner with an
-        integrated brushless motor — a deliberate departure from the conventional drone-motor
-        approach.
-      </p>
+      <p class="tagline">Ring spinner with a custom built-in brushless motor, plastic antweight class</p>
     </div>
   </section>
 
   <section class="project-section">
     <div class="container">
+      <p class="project-overview">
+        Battlepack is a combat robotics club that my friends and I revived during my freshman
+        year. We build robots in teams of two or three and compete in regional competitions
+        against other builders and college students. After a first year of building with a
+        friend and learning the conventions of the sport, I decided to branch out and build
+        something unusual: Ankle Biter, a ring spinner whose weapon motor is built into the
+        robot's structure.
+      </p>
+
       <h2>Design</h2>
       <p>
-        Ring spinners are a standard antweight archetype — but most use an off-the-shelf
-        drone motor driving an external spinning ring. I integrated the motor directly into
-        the structure itself, eliminating the friction losses of a separate motor-to-ring
-        interface. The coils are wound into the chassis; the ring acts as the rotor.
+        Ring spinners are a common archetype, and most of them spin the ring with a drone motor
+        or small DC motor through a gear relation. I deconstructed the motor and built it into
+        the structure instead, to reduce friction. I purchased a stator, cut out a section of it,
+        and wound the coils myself, then put the magnets in the ring itself, so the ring becomes
+        the rotor of a brushless motor.
       </p>
       <p>
-        I purchased a stator, cut out a section, and wound the coils myself. The magnets
-        are press-fit directly into the ring, making the ring itself the rotor. This
-        required designing the motor from scratch — not just selecting off-the-shelf parts.
+        I included this project because it shows that even simple systems can be reconstructed
+        in different ways, and that there is always room for improvement and innovation, even in
+        small weight classes like plastic antweights.
       </p>
-
-      <h3>Motor Design Decisions</h3>
-      <p>Key electrical design choices I had to reason through:</p>
-      <ul class="project-list">
-        <li>Stator-to-magnet pole ratio</li>
-        <li>Copper wire diameter and number of windings per pole</li>
-        <li>Motor controller selection and amperage rating</li>
-        <li>LiPo cell count and discharge rating</li>
-        <li>Magnet dimensions and flux density</li>
-      </ul>
-      <p>
-        The final motor spec: 36-slot stator, 40 poles (magnets press-fit into the ring),
-        ~28 turns of enamel copper wire per slot wound by hand. The 36-slot / 40-pole
-        combination gives a low cogging torque and smooth rotation — desirable for a spinner
-        that needs to ramp up and sustain speed continuously.
-      </p>
-      <p>
-        To verify the motor was performing as expected, I analyzed back-EMF waveforms
-        with an oscilloscope — which let me confirm winding quality and estimate the
-        motor's KV rating without a dynamometer. Troubleshooting included checking winding
-        direction consistency (CW vs. CCW per slot), ESC phase wiring order, enamel
-        insulation removal quality, and rotor air gap.
-      </p>
-
       <div class="img-row">
-        <img src="assets/ankle_biter_cad_top.png" alt="Ankle Biter CAD — top view showing internal layout" />
-        <img src="assets/ankle_biter_cad_iso.png" alt="Ankle Biter CAD — isometric view" />
+        <figure>
+          <img loading="lazy" src="assets/ankle_biter_cad_top.png" alt="Ankle Biter CAD, top view with the lid removed: drive wheels, electronics bay, and the stator section at the front of the ring" />
+          <figcaption>CAD, top view: drive wheels, electronics, and the stator section inside the ring</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/ankle_biter_cad_cutaway.png" alt="Ankle Biter CAD cutaway with the ring shown transparent, revealing the wound stator section that drives the magnet ring" />
+          <figcaption>Cutaway: the stator section sits inside the ring, which carries the magnets</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/ankle_biter_cad_iso.png" alt="Ankle Biter CAD, angled exterior view: red ring around a gray lid with orange drive wheels" />
+          <figcaption>CAD, angled view of the full robot</figcaption>
+        </figure>
       </div>
-
-      <h3>The Coils</h3>
-      <div class="img-row">
-        <img src="assets/ankle_biter_coils_closeup.jpg" alt="Hand-wound stator coils — six poles of copper magnet wire wound around square stator teeth" />
-        <img src="assets/ankle_biter_internals_scale.jpg" alt="Robot internals with banana for scale — coils around perimeter, ESC, receiver, and wiring" />
-      </div>
-
-      <h3>The Ring</h3>
-      <div class="img-row">
-        <img src="assets/ankle_biter_ring_magnets_v1.jpg" alt="Spinner ring v1 — 3D-printed ring with alternating polarity magnets press-fit into slots" />
-        <img src="assets/ankle_biter_ring_magnets_v2.jpg" alt="Spinner ring v2 — revised 3D-printed ring with magnets seated in slots" />
-      </div>
-
-      <h3>Full Assembly</h3>
-      <img src="assets/ankle_biter_assembly.jpg" alt="Full robot assembly — coils around inner perimeter, orange drive wheels, ESC, LiPo, bearings, with RC transmitter in background"
-           style="width:100%; max-width:720px; border-radius:8px; margin:0.5rem 0 1.5rem;" />
-
-      <div class="video-placeholder">[ Fight / competition video placeholder ]</div>
     </div>
   </section>
 
   <section class="project-section alt">
     <div class="container">
-      <img src="assets/ankle_biter_competition.jpg" alt="Battlepack team at a regional competition"
-           style="width:100%; max-width:720px; border-radius:8px; margin:0 0 1.5rem;" />
+      <h2>Building the Motor</h2>
+      <p>
+        I researched motor design principles, and the electrical design choices I had to make were:
+      </p>
+      <ul class="project-list">
+        <li><strong>Ratio of stator slots to magnets:</strong> the full stator has 36 slots and the ring holds 40 magnets (poles); I checked the combination with a winding-factor calculator</li>
+        <li><strong>Copper wire diameter and number of windings:</strong> enameled magnet wire, about 28 turns per tooth, connected in a delta configuration</li>
+        <li><strong>Motor controller and amperage rating:</strong> a 20 A BLHeli brushless ESC for the weapon, with a separate controller for the N20 gearmotor drive</li>
+        <li><strong>Battery:</strong> a 3S (11.1 V) 450 mAh LiPo</li>
+        <li><strong>Magnet dimensions</strong> and the force they produce</li>
+      </ul>
+      <div class="img-row cover">
+        <figure>
+          <img loading="lazy" src="assets/ankle_biter_coils.jpg" alt="Close-up of the stator section with six hand-wound copper coils, leads trailing" />
+          <figcaption>Hand-wound coils on the cut stator section</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/ankle_biter_ring_magnets_v1.jpg" alt="3D-printed ring with rectangular magnets seated between posts around the inside" />
+          <figcaption>Ring design with the magnets seated between posts</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/ankle_biter_ring_magnets_v2.jpg" alt="Thicker 3D-printed ring with the magnets held in vertical slots" />
+          <figcaption>Thicker ring design with slotted magnet pockets</figcaption>
+        </figure>
+      </div>
+      <figure class="single">
+        <img loading="lazy" src="assets/ankle_biter_assembly.jpg" alt="Assembled robot with the lid off: coils around the inside of the ring, orange drive wheels, ESC, LiPo battery, and the radio transmitter in the background" />
+        <figcaption>Full assembly with the lid off: coils, drive wheels, ESC, and LiPo</figcaption>
+      </figure>
 
+      <h3>Testing and Troubleshooting</h3>
+      <p>
+        I then analyzed the force created by the motor by looking at its back EMF on an
+        oscilloscope. Getting the custom motor to run meant working through a list of possible
+        faults: too much friction for the motor to start, one slot wound in the wrong direction
+        (CW vs. CCW), the phase wires connected to the ESC in the wrong order, a wrong winding
+        factor, a bad connection where not enough enamel had been removed from the copper wire,
+        and too large a gap between the stator and the magnets.
+      </p>
+      <div class="img-row">
+        <figure>
+          <img loading="lazy" src="assets/ankle_biter_oscilloscope.jpg" alt="Oscilloscope probes clipped onto the motor leads inside the open robot" />
+          <figcaption>Probing the motor leads</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/ankle_biter_backemf_scope.jpg" alt="Oscilloscope screen showing the back-EMF waveforms from the hand-wound motor" />
+          <figcaption>Back-EMF waveforms on the oscilloscope</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
+      <h2>CAD Lead</h2>
+      <p>
+        As the club's CAD lead, I also teach new members CAD and design principles. I built a
+        configurable, variable-driven example robot model and documentation so newer members can
+        get familiar with combat robotics concepts and subsystems, visualize their ideas quickly,
+        and learn how to make designs that are robust to changes.
+      </p>
+      <div class="img-row">
+        <figure>
+          <img loading="lazy" src="assets/battlepack_example_robot_cad.png" alt="Example combat robot CAD in Onshape: dark chassis, blue wheels, red wedgelets, and an orange vertical spinner" />
+          <figcaption>Configurable example robot in Onshape</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/battlepack_example_robot_variables.png" alt="Onshape variable table with chassis, wedge, and vertical spinner dimensions" />
+          <figcaption>Chassis, wedge, and weapon dimensions are driven from a variable table</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section alt">
+    <div class="container">
       <h2>What I Learned</h2>
       <ul class="project-list">
-        <li>Brushless motor design from first principles — winding theory, pole ratios, back-EMF</li>
-        <li>Using an oscilloscope to characterize motor performance without a dyno</li>
-        <li>RC systems: receivers, transceivers, channel configuration, ESC programming</li>
-        <li>LiPo battery selection — cell count, C-rating, and safe handling</li>
-        <li>Designing in tight footprints — every millimeter counts in antweight class</li>
-        <li>How print orientation affects strength and failure modes of 3D-printed parts</li>
-        <li>How interdisciplinary this field is: mechanical, electrical, and controls all in one small robot</li>
+        <li>Electromechanical and brushless motor design principles</li>
+        <li>How radio and drone control systems work, including receivers, transceivers, and channels</li>
+        <li>Designing in small footprints</li>
+        <li>How print orientation affects the strength of 3D-printed parts</li>
+        <li>LiPo battery safety</li>
+        <li>How interdisciplinary even a small robot is</li>
       </ul>
+      <figure class="single">
+        <img loading="lazy" src="assets/ankle_biter_competition.jpg" alt="Battlepack members working at a table in the pits at a combat robotics competition" />
+        <figcaption>Battlepack in the pits at a competition</figcaption>
+      </figure>
     </div>
   </section>
 

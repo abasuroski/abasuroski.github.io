@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Electromechanical Design — Andrea Basuroski</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Wave-Harvesting Buoy | Andrea Basuroski</title>
+  <meta name="description" content="A 1 kg buoy that turns wave heave into electricity with a rack and pinion and a coreless axial-flux generator" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Wave-Harvesting Buoy | Andrea Basuroski" />
+  <meta property="og:description" content="A 1 kg buoy that turns wave heave into electricity with a rack and pinion and a coreless axial-flux generator" />
+  <meta property="og:image" content="https://abasuroski.github.io/assets/thumbs/electromech.jpg" />
+  <meta property="og:url" content="https://abasuroski.github.io/electromechanical.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -17,26 +27,185 @@
 
   <section id="hero" class="hero-short">
     <div class="hero-inner">
-      <p class="project-eyebrow">Design of Electromechanical Systems — Final Project</p>
-      <h1><!-- Project / paper title --></h1>
-      <p class="tagline"><!-- One-line description --></p>
+      <p class="project-eyebrow">MAE/ECE 535: Design of Electromechanical Systems, Final Project (Spring 2026)</p>
+      <h1>Wave-Harvesting Buoy</h1>
+      <p class="tagline">A 1 kg buoy that turns wave heave into electricity with a rack and pinion and a coreless axial-flux generator</p>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <p class="project-overview"><!-- Abstract / overview --></p>
+      <p class="project-overview">
+        The brief was to design a buoy that floats in real ocean waves, weighs no more than 1 kg,
+        uses a permanent-magnet generator, and charges a typical smartphone battery at 5 V DC.
+        Our three-person team designed a vertical cylindrical buoy that rides up and down on a
+        tethered rack. A pinion on the rack turns a coreless axial-flux permanent-magnet (AFPM)
+        generator. We sized the generator in Ansys Maxwell and modeled the waves, buoy, generator
+        and charging circuit in MATLAB, Simulink and Simscape.
+      </p>
+      <div class="img-row tall">
+        <figure>
+          <img loading="lazy" src="assets/em_section_front.png" alt="Front section view of the buoy: orange shell, foam fill, a blue rack running the full height, and the pinion at the bottom" />
+          <figcaption>Final design, front section: rack and pinion</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/em_section_side.png" alt="Side section view of the buoy showing the generator and shaft at the bottom and electronics compartment at the top" />
+          <figcaption>Final design, side section: generator and shaft</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-      <h2>Background</h2>
-      <p><!-- Motivation and context --></p>
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Concepts</h2>
+      <p>
+        The first concept was a simple linear generator: a magnet on a central shaft, held between
+        springs, moving through coils set in the shell. It was simple but too heavy and too
+        expensive. The second concept turned the heave motion into rotation, using a two-sided rack
+        and pinion and a gearbox to drive an axial-flux generator, with a sealed upper compartment
+        for the battery and circuit board. To meet the weight limit, the final design keeps a single
+        stationary rack and drops the gearbox. Both concepts used a vertical cylinder, the usual
+        shape for heaving point-absorber buoys.
+      </p>
+      <div class="img-row tall">
+        <figure>
+          <img loading="lazy" src="assets/em_concept_linear.png" alt="Section of the linear concept: magnet on a shaft between two springs inside a coil-lined tube" />
+          <figcaption>Concept 1: linear generator</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/em_concept_rotary.png" alt="Section of the rotary concept: a long rack between two pinions under an electronics compartment" />
+          <figcaption>Concept 2: rack and pinion driving a rotary generator</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-      <h2>Approach</h2>
-      <p><!-- Methods --></p>
+  <section class="project-section">
+    <div class="container">
+      <h2>Final Design</h2>
+      <p>
+        The rack is a separate body tethered to the sea floor at three points. It stays still while
+        the buoy housing floats up and down, and it keeps the buoy from drifting sideways. A hollow
+        carbon-fiber shaft runs through the pinion to the generator, which is wired to the battery
+        and circuit board in the upper compartment.
+      </p>
+      <table class="data-table">
+        <tr><th>Part</th><th>Material</th><th>Why</th></tr>
+        <tr><td>Shell and inner walls</td><td>UV-stabilized LLDPE</td><td>UV-stable, cheap, light</td></tr>
+        <tr><td>Rack, pinion, bearings</td><td>PEEK</td><td>Durable under load; common in marine parts</td></tr>
+        <tr><td>Shaft</td><td>Carbon-fiber composite (hollow)</td><td>Light and strong in tension</td></tr>
+        <tr><td>Fill</td><td>Closed-cell polyurethane foam</td><td>Very low density; adds buoyancy</td></tr>
+        <tr><td>Hard stop</td><td>Silicone rubber</td><td>Cushions the end of travel</td></tr>
+      </table>
+      <p>
+        Energy is stored in a 2,500 mAh Li-ion cell. The generator uses N35 neodymium magnets, copper
+        windings and an epoxy-resin rotor. The whole buoy, not counting the tethers, comes to
+        0.997 kg, just under the 1 kg limit. The estimated cost is $375.60, and $350 of that is the
+        generator. To check that it floats, we gave the merged model the density of seawater and
+        cut it at different heights until the submerged part weighed about the buoy's mass. That
+        gave the waterline and the center of buoyancy. The center of buoyancy sits below the center
+        of mass, but the three-point tether keeps the buoy from tipping.
+      </p>
+    </div>
+  </section>
 
-      <h2>Results</h2>
-      <p><!-- Findings / conclusions --></p>
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Generator Design</h2>
+      <p>
+        A coreless AFPM machine suits this job: it has high power density at low speeds and no iron
+        core to add weight. We first estimated the output by hand from Faraday's law. With 330 turns,
+        24 poles, 50 RPM and an average airgap field of about 320 mT, the estimate was roughly 11.7 V RMS.
+      </p>
+      <pre class="equation">V_rms = √2 · π · N · (RPM · poles / 120) · B_max · A_pole</pre>
+      <p>
+        Then we parameterized the generator in Ansys Maxwell and tuned it toward 12 V RMS. That target
+        allows for losses in rectification and regulation down to 5 V DC, while keeping the generator
+        near 0.3 kg. The tuned design has a 70 mm rotor OD, 40 mm ID, 2 mm magnets, a 2 mm stator,
+        a 1 mm airgap and 330 turns per coil. The phases are wound in a repeating A-B-C pattern.
+      </p>
+      <div class="img-row">
+        <figure>
+          <img loading="lazy" src="assets/em_afpm_model.png" alt="Render of the coreless axial-flux generator: dark rotor rings around a stator of copper coils" />
+          <figcaption>Parameterized coreless AFPM model</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/em_coil_pattern.png" alt="Top view of the stator coil and magnet layout" />
+          <figcaption>Coil and magnet layout</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/em_bfield.png" alt="Ansys Maxwell plot of flux density magnitude around the magnet ring, peaking near 0.34 T" />
+          <figcaption>Magnetostatic B-field across the airgap</figcaption>
+        </figure>
+      </div>
+      <p>
+        A transient analysis gave the flux linkage and induced voltage for each phase. The tuned
+        design reached 12.075 V RMS. The phases come out slightly too close together for an ideal
+        three-phase machine, which leaves a gap between phases A and C. This is most likely a
+        coil-slot spacing error in the model, and it doesn't change the overall result.
+      </p>
+      <div class="img-row natural">
+        <figure>
+          <img loading="lazy" src="assets/em_flux_linkage.png" alt="Ansys plot of flux linkage for three phase windings over 10 ms" />
+          <figcaption>Winding flux linkage</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/em_induced_voltage.png" alt="Ansys plot of induced voltage for three phase windings, peaking near 17 V" />
+          <figcaption>Induced voltage per phase</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-      <!-- <a href="paper.pdf" class="btn" target="_blank">Read the Paper</a> -->
+  <section class="project-section">
+    <div class="container">
+      <h2>System Modeling</h2>
+      <p>
+        We chose the Oregon coast as the deployment site. NOAA buoy data there gives a significant
+        wave height of about 2.5 m and a peak period of about 8 s. We generated a JONSWAP wave
+        spectrum with 200 components and a peak enhancement factor of 3.3, typical of the Pacific
+        coast. An FFT then reduced it to its three dominant sinusoids, which could be fed into
+        Simulink as a continuous signal.
+      </p>
+      <figure class="single" style="max-width:760px;">
+        <img loading="lazy" src="assets/em_jonswap.png" alt="Plot of a 200-component JONSWAP wave against its 3-sinusoid approximation over 200 seconds" />
+        <figcaption>JONSWAP wave and its 3-sinusoid approximation</figcaption>
+      </figure>
+      <p>
+        The buoy was modeled as a floating cylinder on a stationary rack. That gives a second-order
+        transfer function from wave height to buoy height:
+      </p>
+      <pre class="equation">z_b / z_w = ω_n² / (s² + c·s + ω_n²),   ω_n² = ρ_w · A · g / m_b</pre>
+      <p>
+        The buoy's position is clipped to the rack's travel, differentiated to get velocity, and
+        divided by the 25 mm pinion radius to get the generator speed. In Simscape, a permanent-magnet
+        synchronous machine block, set up with values taken from the Maxwell model, drives a
+        rectifier, a DC-DC converter and a Li-ion battery model. The Maxwell values were 12 pole
+        pairs, a back-EMF constant of 3.02 V·s/rad, 5.86 mH self-inductance and 0.33 mH mutual
+        inductance.
+      </p>
+    </div>
+  </section>
+
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Results &amp; Lessons</h2>
+      <p>
+        Over a 100 s simulation, the battery gained 6.5 C of charge, an average charging current of
+        about 65 mA. The buoy does produce power, but it can't hold a steady 5 V DC. The limit is the
+        rack and pinion's short travel, which the weight limit kept short.
+      </p>
+      <figure class="single" style="max-width:760px;">
+        <img loading="lazy" src="assets/em_battery_charge.png" alt="Simscape scope trace of battery charge stepping upward over the 100-second simulation" />
+        <figcaption>Battery charge over the 100 s simulation</figcaption>
+      </figure>
+      <ul class="project-list">
+        <li>A sprung reel tied to the generator shaft and anchored to the sea floor would give much more travel than a rack and pinion.</li>
+        <li>The generator's rated RPM should be set much lower early in the design.</li>
+        <li>Magnet, rotor and stator thicknesses of 2–4 mm would make the generator hard to assemble.</li>
+        <li>Modeling waves from more than one direction would need a dedicated tool such as WEC-Sim.</li>
+      </ul>
     </div>
   </section>
 

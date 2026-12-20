@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MAARCO — Andrea Basuroski</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>MAARCO | Andrea Basuroski</title>
+  <meta name="description" content="Multi-terrain Amphibious ARCtic explOrer" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MAARCO | Andrea Basuroski" />
+  <meta property="og:description" content="Multi-terrain Amphibious ARCtic explOrer" />
+  <meta property="og:image" content="https://abasuroski.github.io/assets/thumbs/maarco.jpg" />
+  <meta property="og:url" content="https://abasuroski.github.io/maarco.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -17,187 +27,397 @@
 
   <section id="hero" class="hero-short">
     <div class="hero-inner">
-      <p class="project-eyebrow">Research — NC State EMSSL / ISSRL</p>
+      <p class="project-eyebrow">Research · NC State EMSSL / ISSRL</p>
       <h1>MAARCO</h1>
-      <p class="tagline">Multi-Terrain Amphibious Arctic Rover</p>
+      <p class="tagline">Multi-terrain Amphibious ARCtic explOrer</p>
     </div>
   </section>
 
-  <section>
-    <div class="container">
-      <p class="project-overview">
-        MAARCO studies the implementation of helical drives as a propulsion mechanism
-        capable of traversing the varied terrains of the Arctic — rocky ground, snow, ice,
-        thawed permafrost, and open ocean — to support autonomous data collection for
-        global warming research.
-      </p>
-      <p class="project-overview">
-        Helical drives convert rotational motion to linear motion. Counter-rotating drives
-        produce forward motion; adjacent rotations produce a "screw drive" (sideways motion);
-        and their propeller-like geometry enables underwater propulsion. A variable buoyancy
-        system using air- and water-fillable ballast on hinged arms allows the rover to
-        transition between land and water.
-      </p>
-    </div>
-  </section>
-
+  <!-- ── OVERVIEW ───────────────────────────────────────────────── -->
   <section class="project-section">
     <div class="container">
-      <h2>Helical Drive Parameter Study</h2>
-      <p>
-        A terrestrial test platform was built to systematically study how helical drive
-        geometry affects performance in sand and snow. The parameters tested:
+      <p class="project-overview">
+        MAARCO (Multi-terrain Amphibious ARCtic explOrer) uses helical drives to traverse the
+        heterogeneous terrain of the Arctic (snow, melting ice, frozen permafrost, partially
+        ice-covered lakes, sea ice, and open ocean) in support of autonomous climate-change
+        data collection. Existing polar rovers have been limited to flat, uniform terrain;
+        MAARCO's cross-domain design is meant to handle all of these in one platform.
+      </p>
+      <p class="project-overview">
+        A helical drive is a screw-like rotating cylinder with helical blades. Counter-rotating
+        drives push the medium backward for forward motion; rotating them the same way produces
+        sideways "screw drive" motion, and the same blades act like a propeller under water.
+        Four locomotion modes are possible:
       </p>
       <ul class="project-list">
-        <li><strong>Pitch angle</strong> — blade helix angle relative to the drive axis</li>
-        <li><strong>Pitch length</strong> — distance between blade starts along the axis</li>
-        <li><strong>Number of starts</strong> — single-start vs. multi-start helix</li>
-        <li><strong>Blade height</strong> — depth of bite into terrain</li>
-        <li><strong>Ballast diameter</strong> — central cylinder size affecting ground clearance</li>
+        <li><strong>Ground / snow / ice:</strong> blades push the surface medium backward</li>
+        <li><strong>Surface water:</strong> hollow central cylinders provide buoyancy; rotating blades provide thrust</li>
+        <li><strong>Underwater:</strong> cylinders flooded as ballast for neutral buoyancy</li>
+        <li><strong>Under an ice sheet:</strong> cylinders emptied so the rover crawls along the underside of the ice</li>
       </ul>
-      <p>
-        Blade parameters optimized for water propulsion are not necessarily ideal for
-        terrestrial traction — finding the right tradeoff was a central design challenge.
-      </p>
-    </div>
-  </section>
-
-  <section class="project-section">
-    <div class="container">
-      <h2>Underwater</h2>
-      <p>
-        The original MAARCO platform uses two helical drives for amphibious operation.
-        Olympic pool testing campaigns used two GoPro cameras (side and bottom views)
-        with a grid of colored circles painted on the rover shell. The CV pipeline:
-        color masking → morphology analysis → circle centroid detection → homography
-        transform to real-world coordinates, plus optical flow tracking for velocity.
-        Camera distortion from the underwater housings was characterized and corrected.
-      </p>
-      <div class="img-row">
-        <img src="assets/maarco_pool_rover.png" alt="MAARCO rover in pool during underwater testing" />
-        <img src="assets/maarco_cv_grid.png" alt="Color-masked CV grid detection on rover shell" />
+      <div class="img-row natural">
+        <figure>
+          <img loading="lazy" src="assets/maarco_locomotion_modes.png" alt="MAARCO renders in four locomotion modes: on ground, on water, underwater, and on the underside of an ice sheet" />
+          <figcaption>Locomotion modes: (a) ground, (b) water surface, (c) underwater, (d) underside of an ice sheet (figure from the OCEANS 2023 abstract)</figcaption>
+        </figure>
       </div>
-      <div class="video-placeholder">[ Underwater testing video placeholder ]</div>
+      <p class="project-overview">
+        I worked on MAARCO from Spring 2024 through Fall 2025: terrestrial prototypes and
+        CAD (Spring 2024), video analysis of the snow and pool test campaigns plus the
+        parameter-study and 4-helical-drive designs (Summer 2024), building the
+        4-helical-drive rover (Fall 2024, poster in Spring 2025), and testing it (November 2025). The lab's underwater
+        dual-helical-drive prototype and its diving-well depth-control experiments were
+        published at OCEANS 2024 (Halifax). I am a co-author on that paper; that underwater
+        work and its controls were done by others, and my own contributions are the work
+        described below.
+      </p>
+      <p>
+        <a class="btn" href="https://doi.org/10.1109/OCEANS55160.2024.10753697" target="_blank" rel="noopener">Read the paper (OCEANS 2024, IEEE) &rarr;</a>
+      </p>
     </div>
   </section>
 
+  <!-- ── 2HD + PARAMETER STUDY ──────────────────────────────────── -->
   <section class="project-section alt">
     <div class="container">
-      <h2>4 Helical Drive Rover</h2>
+      <h2>Small-Scale Rover &amp; Helical Drive Parameter Study</h2>
       <p>
-        During Fall 2024, I adapted the existing MAARCO terrestrial prototype CAD to house
-        four helical drives instead of two — special cylinders with blades that propel the
-        rover forwards and sideways. I oversaw machining, assembled the rover, and led the
-        testing campaign. A poster on this work was presented in Spring 2025.
+        The original small-scale terrestrial prototype uses two helical drives (2-HD, ~12 lb).
+        It was tested in an indoor sand channel and taken to its first snow field test on ski
+        slopes in Virginia in March 2024. One of the first things I did on MAARCO, in Spring 2024,
+        was design and iterate 3D-printed sand covers for the belt drives: sand was getting into
+        the exposed belts and pulleys and snapping belts. I also kept the rover's CAD model up to date.
+      </p>
+      <div class="img-row">
+        <figure>
+          <img loading="lazy" src="assets/maarco_belt_drive_nocovers.jpg" alt="Rear plate of the 2-HD rover with exposed timing belts, pulleys, and belt tensioners, no covers fitted" />
+          <figcaption>Belt drives before the covers, with belts and pulleys exposed</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_sand_covers_cad.png" alt="CAD of the 2-HD rover's rear plate with two red sand covers enclosing the belt drives" />
+          <figcaption>My sand covers (red) over the belt drives (CAD)</figcaption>
+        </figure>
+      </div>
+      <div class="img-row">
+        <figure>
+          <img loading="lazy" src="assets/maarco_sand_helical.jpg" alt="Small-scale 2-HD MAARCO rover in an indoor sand channel with aluminum rails" />
+          <figcaption>2-HD small-scale rover in the sand channel</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_helical_drive.png" alt="CAD render of a pair of red helical drives with nose cones" />
+          <figcaption>Helical drive pair (CAD)</figcaption>
+        </figure>
+      </div>
+
+      <p>
+        To find which blade geometry works best on land, a new parameter-study robot was built,
+        based on the small-scale rover but with wider and taller side plates so larger drives fit.
+        The parameters under study: pitch angle, pitch length, number of starts, blade height, and
+        ballast (central cylinder) diameter. In Summer 2024 I helped design and assemble it:
+        cut and tapped the 80/20 frame, cut the PVC drive tubes, mounted the Arduino and
+        time-of-flight sensors, and fitted sand shields. The first runs used the underwater
+        robot's blade geometry, since blades tuned for water are not necessarily ideal on land.
+      </p>
+      <figure class="single">
+        <img loading="lazy" src="assets/maarco_param_study_iso.png" alt="Isometric CAD render of the parameter-study robot: aluminum side plates, black electronics deck, and two large red helical drives" />
+        <figcaption>Parameter-study robot (CAD)</figcaption>
+      </figure>
+      <div class="img-row">
+        <figure>
+          <img loading="lazy" src="assets/maarco_2hd_cad.png" alt="Front-view CAD of the small-scale 2-HD rover" />
+          <figcaption>Small-scale rover (CAD)</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_param_study_cad.png" alt="Front-view CAD of the parameter-study robot with wider, taller red side plates" />
+          <figcaption>Parameter-study robot: wider, taller plates (CAD)</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_param_study_bot.jpg" alt="Assembled parameter-study robot sitting in a sand test bed" />
+          <figcaption>Assembled parameter-study robot in the sand test bed</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── UNDERWATER VBS ROVER ───────────────────────────────────── -->
+  <section class="project-section">
+    <div class="container">
+      <h2>Underwater Rover</h2>
+      <p>
+        The underwater variable-buoyancy rover is neutrally buoyant by default and changes
+        buoyancy by pumping water in and out of its helical drives, which sit on servo-driven
+        hinged arms. In Spring 2024 I used the CAD model to compute its center of volume and
+        principal moments of inertia across arm angles of 0–90° (curve-fit in MATLAB) as inputs
+        for the dynamic model, machined a stencil for painting tracking markers on the shell, and
+        helped with pool tests (sealing, leak checks, camera setup).
+      </p>
+      <div class="img-row">
+        <figure>
+          <img loading="lazy" src="assets/maarco_vbs_cad.png" alt="CAD of the underwater rover showing the shell, hinged arms, and two helical drives" />
+          <figcaption>Underwater rover CAD: drives on hinged arms</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_pool_vbs.jpg" alt="Underwater rover in a pool, seen from below the surface with its tether" />
+          <figcaption>Pool testing</figcaption>
+        </figure>
+      </div>
+      <p>
+        Results from the lab's OCEANS 2024 paper (linked above), which I co-authored: the
+        rover sank, surged, and heaved in a 3.35 m diving well, and held a set depth by
+        adding and removing water in its drives.
+      </p>
+      <div class="img-row natural">
+        <figure>
+          <img loading="lazy" src="assets/maarco_paper_path3d.png" alt="3D plot of the underwater rover's path through sink, surge, and heave maneuvers" />
+          <figcaption>Vehicle path through sink, surge, and heave maneuvers (OCEANS 2024 paper)</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_paper_depth.png" alt="Plot of vehicle centroid depth settling within a band around the depth setpoint" />
+          <figcaption>Depth control demonstration (OCEANS 2024 paper)</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── VIDEO ANALYSIS ─────────────────────────────────────────── -->
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Video Analysis: Snow &amp; Pool Campaigns</h2>
+      <p>
+        In Summer 2024 at the Engineering Mechanics and Space Systems Lab, I led the analysis of
+        footage from the snow and underwater test campaigns of two rovers, wrote the analysis
+        procedure, and coordinated a group of undergraduate volunteers who processed the runs.
       </p>
 
-      <h3>Design</h3>
-      <ul class="project-list">
-        <li>Adapted existing 2-HD CAD to fit four helical drives with shorter blade geometry</li>
-        <li>Double nose cone — symmetric front and back for omnidirectional operation</li>
-        <li>Diagonal helical drives mirror each other to enable crab crawl and yaw modes</li>
-        <li>Designed the controls and electrical setup, including GoBilda Mecanum Mixer and power distribution board</li>
-      </ul>
-      <img src="assets/maarco_mecanum_wiring.jpg" alt="4HD rover electronics — four DC gear motors (FL/FR/BL/BR), Cytron motor controllers, GoBilda Mecanum Mixer, power distribution board, and LiPo battery on prototype board"
-           style="width:100%;max-width:720px;border-radius:var(--radius);border:1px solid var(--border);margin:1rem 0;" />
+      <h3>Snow Campaign</h3>
+      <p>
+        Three GoPros (front, back, side) filmed the rover past ground markers on uphill, downhill,
+        and flat runs over disturbed and undisturbed snow, with and without payload. Volunteers
+        clicked the markers and the rover every few frames; my MATLAB scripts, adapted from an
+        open-source OpenCV speed-estimation method, fit a homography from the markers to convert
+        pixels to feet, fused the three views, and aligned the result with onboard RPM, current,
+        IMU, and GPS data.
+      </p>
+      <p>
+        Lessons from the development log: frame rates differed between cameras, so sampling had to
+        be frame-based; position needed smoothing before velocity was usable; the side camera's
+        steep perspective made its lateral position unreliable, so only its along-track position was
+        used; the rover's width served as a scale check; and the flat-ground assumption is a known
+        error source that IMU data could correct.
+      </p>
+      <div class="img-row">
+        <figure>
+          <img loading="lazy" src="assets/maarco_snow_site.jpg" alt="Snow test site on a ski slope with orange ground markers and cameras on tripods" />
+          <figcaption>Snow test site: orange ground markers define the homography</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_snow_y_3cam.png" alt="Plot of along-track position over time from front, back, and side cameras with their average" />
+          <figcaption>Along-track position from three cameras and their average</figcaption>
+        </figure>
+      </div>
+      <div class="img-row natural">
+        <figure>
+          <img loading="lazy" src="assets/maarco_snow_rpm_current.png" alt="Plots of drive RPM and current draw over time for one snow run" />
+          <figcaption>Onboard data: drive RPM and current over the same run</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_snow_gps.png" alt="Four GPS plots for one snow run: speed, heading angle, altitude, and position track over time, raw and smoothed" />
+          <figcaption>Onboard GPS: speed, heading, altitude, and position track (raw and smoothed)</figcaption>
+        </figure>
+      </div>
 
-      <h3>Testing Results</h3>
+      <h3>Underwater Campaign</h3>
       <p>
-        <strong>Crab crawl</strong> mode worked well and proved faster than screw mode.
-        <strong>Screw mode</strong> suffered from sinkage — the 4-HD rover weighs ~30 lb
-        vs. ~12 lb for the 2-HD — and significant sand buildup between the middle plates
-        impaired movement. A plastic sheath following the plate outlines helped channel sand
-        through but didn't fully resolve the friction. <strong>Yaw</strong> was only reliable
-        on extremely flat surfaces.
+        We tested grids of circles and squares in different colors, sizes, and spacings at up to
+        30 ft from the camera, then painted 2 in squares with 1 in spacing on the shell. The CV
+        pipeline thresholds each marker color, cleans the mask with morphology, finds marker
+        centroids, tracks them with optical flow, and converts to real-world position using the
+        calibrated GoPro model and the known marker size.
       </p>
       <p>
-        I proposed design modifications based on these results to address the weight penalty
-        of the additional drives.
+        Problems we hit: white and red markers were not detected reliably under water, a yellow
+        float was picked up as a marker, beyond ~15 ft the area threshold had to drop and pool-floor
+        specks crept in, and the rover's reflection on the surface was a false positive. Fixes:
+        keep the rover within 15 ft of each camera, use all-yellow markers, remove the float, and
+        tune color ranges by distance. The reflection was still unsolved.
       </p>
+      <div class="img-row">
+        <figure>
+          <img loading="lazy" src="assets/maarco_marker_trial.jpg" alt="Test board with red squares of several sizes, each detected and boxed in blue by the pipeline" />
+          <figcaption>Marker-size trial: detected squares boxed in blue</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_vbs_colormask.png" alt="Color mask output highlighting the shell's marker grid" />
+          <figcaption>Color mask of the shell markers</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_vbs_tracking_gui.png" alt="MATLAB tracking viewer showing yellow/green square tracking on the rover at 6 ft depth" />
+          <figcaption>Square-tracking viewer at 6 ft depth</figcaption>
+        </figure>
+      </div>
+      <div class="img-row">
+        <figure>
+          <img loading="lazy" src="assets/maarco_vbs_ypos.png" alt="Plot of rover Y position over roughly 1000 frames" />
+          <figcaption>Y position over time</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_vbs_zpos.png" alt="Plot of rover Z (depth) position over roughly 1000 frames" />
+          <figcaption>Z (depth) position over time</figcaption>
+        </figure>
+      </div>
 
       <h3>What I Took Away</h3>
       <ul class="project-list">
-        <li>Simple changes to a working configuration often introduce unexpected side effects — treat every change as potentially breaking</li>
-        <li>Creative use of off-the-shelf solutions (GoBilda mixer) can dramatically cut development time and complexity</li>
-        <li>Mathematical predictions and physical reality can diverge significantly — especially with weight, friction, and terrain interaction</li>
-      </ul>
-
-      <div class="img-row">
-        <img src="assets/4hd_cad_render.png" alt="4 Helical Drive rover CAD render" />
-        <img src="assets/maarco_4hd_sinkage.jpg" alt="4HD rover in deep sand — helical screws fully buried during screw mode, illustrating sinkage issue" />
-      </div>
-      <div class="img-row">
-        <img src="assets/maarco_4hd_outdoor.jpg" alt="4HD rover on outdoor sand with white screw blades visible during crab crawl test" />
-        <img src="assets/maarco_4hd_crabcrawl.jpg" alt="4HD rover mid-crab-crawl in sand volleyball court, parallel tracks visible" />
-      </div>
-      <div class="img-row">
-        <img src="assets/maarco_4hd_indoor.jpg" alt="4HD rover in indoor sand test box — operator with controller, early lab testing" />
-        <img src="assets/maarco_sand_helical.jpg" alt="4HD rover in sand test channel — helical drives partially buried showing terrain interaction" />
-      </div>
-      <div class="img-row">
-        <img src="assets/4hd_rover_sand_top.jpg" alt="4HD rover in sand during testing" />
-        <img src="assets/4hd_rover_sand_wide.jpg" alt="4HD rover traversing sand volleyball court" />
-      </div>
-      <div class="video-placeholder">[ 4HD testing video placeholder ]</div>
-    </div>
-  </section>
-
-  <section class="project-section">
-    <div class="container">
-      <h2>Video Analysis — Snow &amp; Underwater Campaigns</h2>
-      <p>
-        During Summer 2025 at the Engineering Mechanics and Space Systems Lab, I led the
-        effort to analyze footage from both the underwater and snow testing campaigns across
-        two rover platforms. This work was presented at the summer symposium.
-      </p>
-
-      <img src="assets/urs_poster.webp" alt="Andrea presenting the MAARCO poster at the URS symposium"
-           style="width:100%; max-width:720px; border-radius:8px; margin:1rem 0 1.5rem;" />
-
-      <h3 style="font-size:1rem; font-weight:600; margin-bottom:0.5rem;">Snow Campaign</h3>
-      <p>
-        I devised a protocol for a team of undergraduate students to manually mark rover
-        position through time in the GoPro footage. Using the built-in ground markers,
-        I then mathematically transformed the pixel coordinates into real-world 3D
-        coordinates via homography transformation.
-      </p>
-      <p>
-        Terrain conditions tested: downhill, uphill, straight; flat vs. disturbed snow;
-        payload vs. no payload; turning, flat-line, and sinusoidal paths.
-      </p>
-
-      <h3 style="font-size:1rem; font-weight:600; margin:1.25rem 0 0.5rem;">Underwater</h3>
-      <p>
-        We experimented with different colors, sizes, and spacings of a grid of circles
-        painted on the rover shell. A color-based computer vision pipeline automatically
-        detected and found the centroid of each circle, then applied the same homography
-        principles to convert pixel positions to real-world coordinates.
-      </p>
-
-      <h3 style="font-size:1rem; font-weight:600; margin:1.25rem 0 0.5rem;">What I Took Away</h3>
-      <ul class="project-list">
         <li>Camera optics, perspective transformations, and lens distortion correction</li>
         <li>Writing SOPs and leading a group of undergraduates through a structured analysis process</li>
-        <li>Tradeoffs between human annotation and automated computer vision — each has failure modes the other doesn't</li>
-        <li>Getting to 90% accuracy is tractable; pushing beyond that is a significantly harder problem</li>
+        <li>Tradeoffs between human annotation and automated computer vision; each has failure modes the other doesn't</li>
+        <li>Getting to 90% accuracy is tractable; pushing beyond that is much harder</li>
       </ul>
-
-      <img src="assets/maarco_vbs_tracking.jpg" alt="MATLAB video analysis: Yellow/Green Square Tracking on underwater footage — color CV pipeline detecting marker squares on the rover at 6 ft depth"
-           style="width:100%;max-width:720px;border-radius:var(--radius);border:1px solid var(--border);margin:1rem 0;" />
-      <div class="video-placeholder">[ Snow campaign footage / analysis plots placeholder ]</div>
     </div>
   </section>
 
+  <!-- ── 4 HELICAL DRIVE ROVER ──────────────────────────────────── -->
   <section class="project-section">
     <div class="container">
+      <h2>4 Helical Drive Rover</h2>
+      <p>
+        I adapted the existing terrestrial prototype CAD to house four helical drives instead of
+        two, to improve maneuverability and crab-crawl mode. Design started in Summer 2024: I
+        mapped the drive rotation needed for every motion and designed the controls and
+        electrical setup around an off-the-shelf GoBilda Mecanum Mixer, which turns three RC
+        channels into four motor commands, with DIP switches to reverse channels to match each
+        drive's blade handedness.
+      </p>
+      <div class="img-row">
+        <figure>
+          <img loading="lazy" src="assets/maarco_4hd_cad.png" alt="CAD render of the 4 helical drive rover with red drives and black covers" />
+          <figcaption>4-HD rover CAD</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_4hd_motor_grid.png" alt="Grid of diagrams showing clockwise and counterclockwise rotation of each drive for each direction of motion" />
+          <figcaption>Drive rotation (CW/CCW) for each direction of motion</figcaption>
+        </figure>
+      </div>
+
+      <p>
+        In Fall 2024 I oversaw machining and assembled the rover: sourced D-profile shaft stock,
+        installed bearings, belts, and pulleys, epoxied shafts and nose cones, 3D-printed the
+        electronics covers, checked the wiring against my diagram, and bench-tested every drive's
+        rotation direction before going outside.
+      </p>
+      <div class="img-row cover">
+        <figure>
+          <img loading="lazy" src="assets/maarco_4hd_chassis.jpg" alt="Machined aluminum 4-HD chassis with white helical drives during assembly" />
+          <figcaption>Machined chassis during assembly</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_mecanum_wiring.jpg" alt="4-HD electronics: four DC gear motors, motor controllers, Mecanum Mixer, power distribution board, and LiPo battery" />
+          <figcaption>Electronics: Mecanum Mixer, four motor controllers, LiPo</figcaption>
+        </figure>
+      </div>
+
+      <h3>Testing (November 2025, sand volleyball court)</h3>
+      <p>
+        <strong>Crab crawl</strong> worked well and was the fastest mode, though staying perfectly
+        straight was hard: course corrections made the drives dig in. <strong>Screw mode</strong>
+        suffered from sinkage. At ~30 lb vs. ~12 lb for the 2-HD rover, it sometimes spun in place or
+        got stuck, especially when turning or reversing. Switching from crab to screw was easy;
+        getting out of screw mode once it had sunk was nearly impossible.
+      </p>
+      <div class="img-row cover wide">
+        <figure>
+          <img loading="lazy" src="assets/maarco_4hd_crabcrawl.jpg" alt="4-HD rover crab crawling on a sand court, leaving parallel tracks" />
+          <figcaption>Crab crawl: parallel tracks from lateral motion</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_4hd_screw_tracks.jpg" alt="4-HD rover in screw mode cutting a deep trench in the sand" />
+          <figcaption>Screw mode: the rover digs itself in</figcaption>
+        </figure>
+      </div>
+
+      <p>
+        Sand packed into the gap between the two middle plates. I tested two fixes made from duct
+        tape and clear flexible plastic. Boxing off the middle failed because the sand had nowhere
+        to go. A sheath following the plate outlines left a channel for the sand: the rover sank
+        less and went further, though packed sand sliding on the plastic still added friction.
+      </p>
+      <div class="img-row cover wide">
+        <figure>
+          <img loading="lazy" src="assets/maarco_4hd_buildup.jpg" alt="4-HD rover with sand packed between its middle plates" />
+          <figcaption>Before: sand buildup between the middle plates</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_4hd_nobuildup.jpg" alt="4-HD rover with a plastic sheath around the middle section and no sand buildup" />
+          <figcaption>After: sheath channel, no buildup</figcaption>
+        </figure>
+      </div>
+
+      <p>
+        <strong>Yaw</strong> never achieved a true turn in place. The rover turned until one end hit
+        uneven sand, then pivoted about that end, leaving loopy tracks. <strong>Diagonal
+        strafing</strong> (only two drives turning) lacked the power to overcome the resistance.
+        A higher-voltage (20 V) battery reduced sinkage but did not stop the rover getting stuck.
+        Next steps I proposed: larger blade height or a different blade angle, better ways to keep
+        sand out of the middle section, and more power.
+      </p>
+      <div class="img-row cover">
+        <figure>
+          <img loading="lazy" src="assets/maarco_4hd_yaw.jpg" alt="Loopy, overlapping arc tracks left in the sand by the rover attempting to yaw" />
+          <figcaption>Yaw: loopy tracks instead of a turn in place</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/maarco_4hd_strafe.jpg" alt="4-HD rover in an indoor sand box during a diagonal strafing test" />
+          <figcaption>Diagonal strafing test (indoor sand box)</figcaption>
+        </figure>
+      </div>
+
+      <h3>Next-Generation Concepts</h3>
+      <ul class="project-list">
+        <li>Mount the ballasts on sheet-metal legs instead of rods, with the drive motors on the moving plates so belts can't slip during transitions</li>
+        <li>A snap-in (ratchet) lock for the land configuration, left free in water to reduce stress</li>
+        <li>A flexible, spring-loaded middle section covered in rubbery plastic to ride over obstacles</li>
+        <li>Open challenge: routing water/air lines and nose-cone drive into the ballasts for underwater use</li>
+      </ul>
+
+      <h3>What I Took Away</h3>
+      <ul class="project-list">
+        <li>A full design → machining → assembly → field-test cycle on a large metal prototype</li>
+        <li>Simple changes to a working configuration often introduce unexpected side effects, so treat every change as potentially breaking</li>
+        <li>Creative use of off-the-shelf solutions (the GoBilda mixer) can dramatically cut development time and complexity</li>
+        <li>What works mathematically can diverge sharply from reality, especially weight, friction, and terrain interaction</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── POSTERS & PRESENTATIONS ────────────────────────────────── -->
+  <section class="project-section alt">
+    <div class="container">
       <h2>Research Posters</h2>
-      <figure class="poster-embed">
-        <img src="assets/summer_poster.jpg" alt="MAARCO Summer 2024 research poster — Advancements in Multi-Terrain Amphibious Arctic Rover Development" />
-        <figcaption>Summer 2024 — Advancements in Multi-Terrain Amphibious Arctic Rover Development</figcaption>
+      <figure class="single">
+        <img loading="lazy" src="assets/urs_poster.webp" alt="Presenting the poster Development and Experimental Analysis of Helical Driven Propulsion for Multi-Terrain and Amphibious Vehicles" />
+        <figcaption>Spring 2024 Undergraduate Research Symposium: "Development and Experimental Analysis of Helical Driven Propulsion for Multi-Terrain and Amphibious Vehicles"</figcaption>
       </figure>
       <figure class="poster-embed">
-        <img src="assets/gcsp_symposium.jpg" alt="4 Helical Drive MAARCO poster — development and testing results" />
-        <figcaption>4 Helical Drive Multi-Terrain Amphibious Arctic Rover — Development and Testing</figcaption>
+        <img loading="lazy" src="assets/summer_poster.jpg" alt="Summer 2024 MAARCO research poster" />
+        <figcaption>Summer 2024: Advancements in Multi-Terrain Amphibious Arctic Rover Development</figcaption>
+      </figure>
+      <figure class="poster-embed">
+        <img loading="lazy" src="assets/gcsp_symposium.jpg" alt="4 Helical Drive MAARCO poster: development and testing results" />
+        <figcaption>Spring 2025 GCSP Symposium: 4 Helical Drive Multi-Terrain Amphibious Arctic Rover Development and Testing</figcaption>
+      </figure>
+
+      <h2 style="margin-top:2rem;">Presentations</h2>
+      <figure class="poster-embed">
+        <embed src="assets/pptx_snow_analysis.pdf" type="application/pdf" style="width:100%; height:600px; border:1px solid var(--border); border-radius:var(--radius);" />
+        <figcaption>Snow Testing Video Analysis Update (June 2024)</figcaption>
+      </figure>
+      <figure class="poster-embed">
+        <embed src="assets/pptx_vbs_analysis.pdf" type="application/pdf" style="width:100%; height:600px; border:1px solid var(--border); border-radius:var(--radius);" />
+        <figcaption>Underwater Rover Video Analysis Update (June 2024)</figcaption>
+      </figure>
+      <figure class="poster-embed">
+        <embed src="assets/pptx_4hd_notes.pdf" type="application/pdf" style="width:100%; height:600px; border:1px solid var(--border); border-radius:var(--radius);" />
+        <figcaption>4 Helical Drive Rover: Testing Result Notes (November 2025)</figcaption>
       </figure>
     </div>
   </section>

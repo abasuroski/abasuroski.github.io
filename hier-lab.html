@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HIER Lab — Andrea Basuroski</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>HIER Lab | Andrea Basuroski</title>
+  <meta name="description" content="Transformable arm for quadruped robots" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HIER Lab | Andrea Basuroski" />
+  <meta property="og:description" content="Transformable arm for quadruped robots" />
+  <meta property="og:image" content="https://abasuroski.github.io/assets/thumbs/hier.jpg" />
+  <meta property="og:url" content="https://abasuroski.github.io/hier-lab.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -17,255 +27,272 @@
 
   <section id="hero" class="hero-short">
     <div class="hero-inner">
-      <p class="project-eyebrow">Research — HIER Lab, NC State (Advisor: Dr. Jaemin Lee)</p>
+      <p class="project-eyebrow">Research · HIER Lab, NC State (Advisor: Dr. Jaemin Lee)</p>
       <h1>HIER Lab</h1>
-      <p class="tagline">Transformable arm and humanoid arm projects</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <p class="project-overview">
-        I work in the Hybrid Intelligent Experimental Robotics (HIER) Lab under Dr. Jaemin Lee
-        on two parallel projects: a transformable arm designed to mount on a Unitree Go2 quadruped,
-        and a humanoid arm. Both involve mechanical design, motor control, and simulation.
-      </p>
+      <p class="tagline">Transformable arm for quadruped robots</p>
     </div>
   </section>
 
   <section class="project-section">
     <div class="container">
+      <p class="project-overview">
+        I work in the Hybrid Intelligent Experimental Robotics (HIER) Lab under Dr. Jaemin Lee
+        on two projects: a transformable arm that mounts on a Unitree Go2 quadruped (this page),
+        and a <a href="humanoid-arm.html">humanoid arm</a>.
+      </p>
+
       <h2>Transformable Arm for Quadruped Robots</h2>
       <p>
-        Quadrupedal robots must often manipulate objects to perform practical, real-world
-        tasks, but existing manipulators lack the versatility to handle diverse objects
-        while maintaining safe operation in complex environments. This project develops a
-        transformable robotic arm capable of switching between fine manipulation of small
-        objects and safe interaction with larger ones — including a wheel mode for locomotion
-        support. It mounts on a Unitree Go2 and is inspired by Dr. Lee's 2024 paper on
-        safety-critical autonomous inspection using roller-arm equipped quadrupeds.
+        Quadrupedal robots often need to manipulate objects to do practical, real-world tasks,
+        but existing manipulators lack the versatility to handle diverse objects while staying
+        safe in complex environments. This arm switches between fine manipulation of small objects
+        and safe interaction with large ones. It builds on the roller-arm quadruped from
+        Dr. Lee's 2024 paper (<a href="https://doi.org/10.1109/IROS58592.2024.10802679" target="_blank" rel="noopener">Lee et al., IROS 2024</a>);
+        I added a parallelogram four-bar linkage and a gripper so the roller bar can also work as a manipulator.
       </p>
 
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.4rem;">Simulation</p>
-      <div class="video-embed">
-        <iframe src="https://www.youtube.com/embed/8hqcUZeHWRA?si=hhTq0eGO6V_a0XsF&start=18" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.4rem;">Hardware testing</p>
-      <div class="video-embed">
-        <iframe src="https://www.youtube.com/embed/WxLn48C4HuY?si=oqwHgWcrRCWux55q" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.4rem;">Hardware demo — early bottle pickup test</p>
-      <div class="video-embed">
-        <iframe src="https://www.youtube.com/embed/ARHaHx-_Lu0?si=6DqqxF7kwIaumguW" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.4rem;">Hardware demo — bottle pickup and configuration change</p>
-      <div class="video-embed">
-        <iframe src="https://www.youtube.com/embed/wOE7GdgffCQ?si=atDWcsZBjsfJo9Lj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <img src="assets/hier_arm_sim.gif" alt="Transformable arm prototype alongside MuJoCo simulation running in real-time"
-           style="width:100%; max-width:720px; border-radius:8px; margin:1rem 0 1.5rem;" />
+      <figure class="single" style="max-width:420px;">
+        <img loading="lazy" src="assets/hier_arm_sim.webp" alt="Animation: the physical arm following the MuJoCo simulation in real time" />
+        <figcaption>Real arm following the MuJoCo reference</figcaption>
+      </figure>
 
-      <h3 style="margin-top:1.5rem; font-size:1rem; font-weight:600;">Design Configurations</h3>
+      <h3>Design Configurations</h3>
       <ul class="project-list">
-        <li><strong>Configuration 1 — Fine Manipulation:</strong> arm extended, gripper active for precise manipulation of small objects</li>
-        <li><strong>Configuration 2 — Pushing / Bracing:</strong> arm braced for high-force interaction with large obstacles</li>
-        <li><strong>Configuration 2 — Locomotion Support:</strong> end-effector wheels deployed to assist the quadruped over difficult terrain</li>
+        <li><strong>Configuration 1 (manipulator mode):</strong> the gripper handles fine manipulation, such as picking up small objects</li>
+        <li><strong>Configuration 2 (roller-bar mode):</strong> the wheeled bar pushes large objects such as boxes out of the way, or deploys its wheels for locomotion support</li>
       </ul>
+      <figure class="single">
+        <img loading="lazy" src="assets/hier_arm_configs_render.jpg" alt="Four CAD renders of the arm on a Go2: manipulator mode, transition, and roller-bar mode pushing a box" />
+        <figcaption>Configuration concept renders on the Go2: manipulator mode, transition, and roller-bar pushing</figcaption>
+      </figure>
+
+      <h3>Hardware Testing</h3>
       <p>
-        The transition mechanism between modes is an active area of work — tested options include
-        lead screws, gear-constrained and pulley-driven designs, and a motorcycle-transmission-inspired
-        mechanism.
+        On the robot: the arm mounted on the Go2. Here the quadruped runs its stock built-in RL
+        locomotion controller, not MPAC. That controller doesn't know about the arm's extra weight
+        or the imbalance it creates, so the body visibly struggles. The arm-aware MPAC controller
+        described below has so far been tested only in simulation.
       </p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/WxLn48C4HuY?si=oqwHgWcrRCWux55q" title="Transformable arm on the Go2, conventional controller" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="video-pair">
+        <figure>
+          <div class="video-embed"><iframe src="https://www.youtube.com/embed/wOE7GdgffCQ?si=atDWcsZBjsfJo9Lj" title="Table test: bottle pickup and configuration change" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <figcaption>Table test: picking up a water bottle and changing configuration</figcaption>
+        </figure>
+        <figure>
+          <div class="video-embed"><iframe src="https://www.youtube.com/embed/ARHaHx-_Lu0?si=6DqqxF7kwIaumguW" title="Manipulation test" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <figcaption>Manipulation test: water bottle pickup</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-      <img src="assets/hier_arm_configs_render.jpg" alt="Four-panel render: arm on Go2 quadruped in manipulation, pushing, bracing, and locomotion support configurations"
-           style="width:100%;max-width:720px;border-radius:var(--radius);border:1px solid var(--border);margin:1rem 0 1.5rem;" />
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Simulation Results: Live Arm COM Feedback</h2>
+      <p>
+        The arm weighs 3.67 kg, over half the Go2 trunk's 6.92 kg, so the leg controller must account for
+        it or the robot leans. I implemented live arm COM feedback: about every 12 ms the arm controller
+        sends the arm's mass, COM and inertia over UDP to MPAC (the 1 kHz C++ whole-body QP controller),
+        which adds them to its Pinocchio model of the trunk. All results in this section are from
+        simulation; MPAC has not yet been run on the physical robot.
+      </p>
+      <figure class="single" style="max-width:760px;">
+        <img loading="lazy" src="assets/hier_system_diagram.png" alt="System diagram: Go2 + arm, two controllers, one robot, with update rates" />
+        <figcaption>System architecture and update rates</figcaption>
+      </figure>
 
-      <h3 style="margin-top:1.5rem; font-size:1rem; font-weight:600;">Hardware</h3>
-      <ul class="project-list">
-        <li>Mostly 3D-printed for rapid iteration; mechanical gripper + parallelogram 4-bar linkage</li>
-        <li><strong>M1</strong> — CubeMars AK60 (base rotation, CAN ID 104)</li>
-        <li><strong>M2 / M3</strong> — CubeMars AK70 × 2 (shoulder and elbow)</li>
-        <li><strong>M4</strong> — CubeMars AK40 through a 1.25:1 gear pair (wrist / 4-bar linkage driver)</li>
-        <li>M4 drives a passive 4-bar linkage through joint equalities in the MuJoCo model; the 6 follower joints move kinematically with M4</li>
-        <li>Flexible gripper end effector — gear-driven two-finger design with latticed TPU fingers inspired by the UMI gripper; driven by a stepper motor with a buck converter for voltage regulation</li>
-        <li>STM32 Nucleo + Waveshare CAN shield as the serial-to-CAN bridge (1 Mbaud UART)</li>
-      </ul>
-      <figure style="margin:1rem 0 1.5rem;">
-        <img src="assets/hier_gripper_cad.png" alt="Flexible gripper CAD — gear-driven two-finger design with latticed TPU fingers, inspired by the UMI gripper"
-             style="width:100%;max-width:400px;border-radius:var(--radius);border:1px solid var(--border);" />
-        <figcaption style="font-size:0.85rem;color:var(--muted);margin-top:0.4rem;">Flexible gripper — gear-driven, latticed TPU fingers inspired by the UMI gripper</figcaption>
+      <h3>Walking, Arm Still</h3>
+      <p>
+        Without the arm in its model, MPAC holds the body tilted about 1.5–3° and ~1 cm low; with live
+        COM it stays level (roll RMS 2.02° → 0.49°, pitch RMS 2.16° → 0.47°).
+      </p>
+      <figure class="single" style="max-width:760px;">
+        <img loading="lazy" src="assets/hier_compare_walk_tour.png" alt="Before vs after: roll, pitch, height while walking with the arm still" />
+        <figcaption>Roll, pitch, height and drift: arm still, dog walking (run 1 vs run 2)</figcaption>
       </figure>
       <div class="img-row">
-        <img src="assets/hier_nucleo.jpg" alt="STM32 Nucleo-F303RE microcontroller — serial-to-CAN bridge" />
-        <img src="assets/hier_can_shield.jpg" alt="Waveshare RS485/CAN shield mounted on the STM32 Nucleo" />
-        <img src="assets/hier_buck_converter.jpg" alt="Buck converter for stepper motor voltage regulation" />
-        <img src="assets/hier_arm_cad_wheels.png" alt="Transformable arm CAD render — wheel locomotion support mode" />
+        <figure>
+          <video src="assets/hier_run1.mp4" controls preload="metadata"></video>
+          <figcaption>Before: MPAC ignores the arm</figcaption>
+        </figure>
+        <figure>
+          <video src="assets/hier_run2.mp4" controls preload="metadata"></video>
+          <figcaption>After: live arm COM feedback</figcaption>
+        </figure>
       </div>
-      <h3 style="margin-top:1.5rem; font-size:1rem; font-weight:600;">Embedded Systems — STM32 Bridge</h3>
-      <p>
-        The STM32 Nucleo-F303RE acts as a thin PC-to-CAN bridge. The host PC sends compact
-        UART command frames at 1 Mbaud; the STM32 unpacks them, formats MIT-mode CAN frames,
-        and forwards them to the motors over CAN bus via the Waveshare CAN shield. Encoder
-        feedback arriving on CAN is relayed back to the PC in a compact status frame.
-      </p>
-      <p>
-        <strong>MIT-mode CAN frame:</strong> each 8-byte frame encodes five fields packed into
-        bitfields — position setpoint (16-bit), velocity setpoint (12-bit), Kp (12-bit),
-        Kd (12-bit), and torque feedforward (12-bit). CubeMars AK-series motors expose this
-        mode directly, so the STM32 only needs to map UART payloads to the correct motor CAN IDs
-        (M1 = 104, M2/M3 share a channel, M4 = separate ID) and forward them without
-        any onboard control logic.
-      </p>
-      <p>
-        <strong>Change-only streaming:</strong> at 84 Hz with 4 motors, sending full frames every
-        tick at 115200 baud generated ~18 kB/s — above the 11.5 kB/s line capacity, causing the
-        motor firmware watchdog to drop joints mid-run. The fix was switching to 1 Mbaud
-        and transmitting only the fields that changed since the last tick, with a keepalive
-        sent every 0.25 s to prevent watchdog timeouts on static setpoints.
-      </p>
-      <p>
-        <strong>Enable sequencing:</strong> each motor enable command blocks the STM32 UART loop
-        for ~1.3 s while the motor boots and echoes back a status frame. Issuing all enables
-        back-to-back tripped M2's 2 s feedback watchdog before it had time to respond.
-        The firmware now waits for each motor's post-enable echo before sending the next enable.
-      </p>
 
-      <h3 style="margin-top:1.5rem; font-size:1rem; font-weight:600;">Control Architecture</h3>
+      <h3>Walking While the Arm Moves</h3>
       <p>
-        All higher-level computation runs on the PC. The STM32 handles only framing and
-        forwarding — no PID, no trajectory, no gravity comp. The PC-side control loop runs at 84 Hz:
+        As the arm moves, its COM shifts ~11 cm forward/back and left/right. Without feedback the body
+        leans every time; with it, the body stays within about 1°:
+      </p>
+      <table class="data-table" style="max-width:600px;">
+        <thead>
+          <tr><th></th><th>No feedback</th><th>Live COM</th><th>Improvement</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Roll RMS / peak</td><td>1.58° / 3.67°</td><td>0.45° / 1.44°</td><td>3.5× / 2.5×</td></tr>
+          <tr><td>Pitch RMS / peak</td><td>2.32° / 3.57°</td><td>0.50° / 1.14°</td><td>4.6× / 3.1×</td></tr>
+        </tbody>
+      </table>
+      <figure class="single" style="max-width:760px;">
+        <img loading="lazy" src="assets/hier_compare_arm_walk.png" alt="Before vs after: roll and pitch while the arm moves during walking" />
+        <figcaption>Roll, pitch, height and drift: arm moving while walking (run 3 vs run 4)</figcaption>
+      </figure>
+      <div class="img-row">
+        <figure>
+          <video src="assets/hier_run3.mp4" controls preload="metadata"></video>
+          <figcaption>Before: arm moves, MPAC ignores it</figcaption>
+        </figure>
+        <figure>
+          <video src="assets/hier_run4.mp4" controls preload="metadata"></video>
+          <figcaption>After: arm moves, live COM feedback</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
+      <h2>Control Software</h2>
+      <p>
+        All computation runs on the PC around a MuJoCo model of the arm; the STM32 only frames and
+        forwards. The operator drags sliders in the MuJoCo viewer and the real arm follows the
+        simulated reference. Each 84 Hz tick:
       </p>
       <ul class="project-list">
-        <li>Read encoder feedback from the STM32, lag-extrapolated to present time</li>
-        <li>Write joint state into MuJoCo and call <code>mj_forward</code></li>
-        <li>Compute position-scheduled PD gains: <code>kp = I_eff(q) · ωn(q)²</code>, where I<sub>eff</sub> comes from MuJoCo's live mass matrix</li>
-        <li>Trapezoidal motion limiter advances the reference (1 rad/s, 2 rad/s² limits) — the real arm follows changes in the reference, not absolute positions</li>
-        <li>Gravity feedforward via <code>mj_inverse</code> (currently zeroed for M4; see below)</li>
-        <li>Pack and send only changed MIT fields over UART to the STM32</li>
-      </ul>
-      <h3 style="margin-top:1.5rem; font-size:1rem; font-weight:600;">Engineering Challenges</h3>
-      <ul class="project-list">
-        <li>
-          <strong>Serial bandwidth:</strong> at 115200 baud, full 4-motor frames at 84 Hz (~18 kB/s)
-          exceeded the ~11.5 kB/s capacity, causing the firmware watchdog to drop motors mid-run.
-          Fixed by switching to 1 Mbaud and change-only command streaming — only fields that changed
-          since the last tick are sent.
-        </li>
-        <li>
-          <strong>M4 gravity feedforward:</strong> reading the M4 row of <code>mj_inverse</code>'s
-          <code>qfrc_inverse</code> picks up the stiff loop-closure weld's constraint reaction —
-          hundreds of N·m instead of the real ~0.2 N·m. The fix (virtual-work projection over
-          the driven DOF and its followers, ignoring constraint forces) is developed and verified
-          on a branch but not yet merged; feedforward is currently zeroed for M4.
-        </li>
-        <li>
-          <strong>Sequential motor enables:</strong> each firmware enable blocks the STM32 loop
-          ~1.3 s. Back-to-back enables tripped M2's 2 s feedback watchdog. Fixed by waiting for
-          each motor's post-enable echo before sending the next enable command.
-        </li>
+        <li>Read encoder feedback from the STM32, lag-extrapolated to the present</li>
+        <li>Write the joint state into MuJoCo and call <code>mj_forward</code></li>
+        <li>Schedule PD gains from position: <code>kp = I_eff(q)·ωn(q)²</code>, with I<sub>eff</sub> from MuJoCo's live mass matrix, capped by motor torque limits</li>
+        <li>Advance the reference through a trapezoidal limiter (1 rad/s, 2 rad/s²); the arm follows reference <em>changes</em>, not absolute poses</li>
+        <li>Gravity feedforward via <code>mj_inverse</code>, currently disabled until the M4 fix below is merged</li>
+        <li>Send only changed motor commands, plus a keepalive every 0.25 s</li>
       </ul>
 
-      <h3 style="margin-top:1.5rem; font-size:1rem; font-weight:600;">Control Stack Roadmap</h3>
+      <p>Simulation: the custom controller in MuJoCo.</p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/8hqcUZeHWRA?si=hhTq0eGO6V_a0XsF&amp;start=18" title="Custom controller MuJoCo simulation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+
+      <h3>Engineering Challenges</h3>
       <ul class="project-list">
-        <li>✓ FOC on the motor driver</li>
+        <li><strong>Serial bandwidth:</strong> full 4-motor frames at 84 Hz over 115200 baud (~18 kB/s) exceeded the ~11.5 kB/s link, tripping the STM32 watchdog mid-run. Fixed with 1 Mbaud and change-only streaming.</li>
+        <li><strong>Sequential enables:</strong> each enable blocks the STM32 loop ~1.3 s, so back-to-back enables tripped M2's 2 s feedback watchdog. The PC now waits for each motor's post-enable echo.</li>
+        <li><strong>M4 gravity feedforward:</strong> the M4 row of <code>mj_inverse</code> picks up the loop-closure weld's constraint reaction (hundreds of N·m instead of ~0.2 N·m). A virtual-work fix over the driven joint and its followers is verified on a branch but not yet merged.</li>
+      </ul>
+
+      <h3>Roadmap</h3>
+      <ul class="project-list">
+        <li>✓ FOC on the motor drivers</li>
         <li>✓ MIT-mode onboard PD with position-scheduled gains</li>
         <li>✓ MuJoCo model + hardware-synchronized controller (84 Hz)</li>
-        <li>✓ Live arm COM feedback to Go2 whole-body QP controller (simulation)</li>
-        <li>→ Merge and validate M4 gravity feedforward fix, enable full computed-torque control</li>
-        <li>→ Hardware integration with Go2 (power distribution, electrical setup)</li>
-        <li>→ MPC / iLQR outer loop for full loco-manipulation</li>
+        <li>✓ Live arm COM feedback to the Go2 whole-body controller (simulation)</li>
+        <li>→ Merge the M4 feedforward fix and enable computed-torque control</li>
+        <li>→ State estimator, then an MPC / iLQR outer loop</li>
       </ul>
     </div>
   </section>
 
   <section class="project-section alt">
     <div class="container">
-      <h2>Simulation Results — Live Arm COM Feedback</h2>
-      <p>
-        A key challenge for arm-equipped quadrupeds is that the leg controller must account
-        for the arm's mass and center-of-mass (COM) as it moves, or the robot will
-        lean and lose balance. I implemented live arm COM feedback: every tick the arm
-        controller sends the arm's mass properties to MPAC (the C++ whole-body QP controller
-        running at 1 kHz) over UDP, and MPAC adds them to its Pinocchio model of the trunk.
-      </p>
-
-      <h3>System Architecture</h3>
-      <img src="assets/hier_system_diagram.png" alt="System diagram: Go2 + Robot Master arm — two controllers, one robot"
-           style="width:100%; max-width:900px; border-radius:8px; margin:1rem 0 1.5rem;" />
-
-      <h3>MuJoCo Simulation</h3>
-      <img src="assets/hier_arm_workspace.jpg" alt="3D arm workspace scatter plot — reachable volume of the end-effector and transition sites across all joint configurations"
-           style="width:100%;max-width:580px;border-radius:var(--radius);border:1px solid var(--border);margin:1rem 0 1.5rem;" />
-
-      <h3>Before vs. After — Walking, Arm Still</h3>
-      <p>
-        With the arm payload ignored, MPAC holds the body tilted 1.5–3° and ~1 cm lower than
-        commanded. With live COM feedback it stays level.
-      </p>
-      <figure style="margin:0 0 1.5rem;">
-        <img src="assets/hier_compare_walk_tour.png" alt="Before vs after comparison: roll, pitch, height during walk_tour"
-             style="width:100%; max-width:900px; border-radius:8px;" />
-        <figcaption style="font-size:0.85rem; color:var(--muted); margin-top:0.4rem;">
-          Roll, pitch, height, and drift — arm still, dog walking (run 1 vs run 2)
-        </figcaption>
+      <h2>Hardware &amp; Embedded Systems</h2>
+      <figure class="single">
+        <img loading="lazy" src="assets/hier_arm_cad_wheels.png" alt="Current transformable arm CAD on a table mount: base, shoulder and elbow joints, omni-wheel roller bar on the four-bar linkage, flexible gripper" />
+        <figcaption>Current arm CAD (table-mounted test setup): omni-wheel roller bar on the four-bar, flexible gripper at the tip</figcaption>
       </figure>
+      <ul class="project-list">
+        <li>Mostly 3D-printed for fast iteration</li>
+        <li><strong>M1:</strong> CubeMars AK60, base rotation</li>
+        <li><strong>M2 / M3:</strong> CubeMars AK70 ×2, shoulder and elbow</li>
+        <li><strong>M4:</strong> CubeMars AK40 through a 48:60 (1.25:1) gear pair, driving the passive four-bar; the six follower joints are coupled kinematically in the MuJoCo model</li>
+      </ul>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; max-width:720px; margin-bottom:1.5rem;">
-        <video src="assets/hier_run1.mp4" controls style="width:100%; border-radius:8px;">
-          <p>Before: MPAC ignores arm</p>
-        </video>
-        <video src="assets/hier_run2.mp4" controls style="width:100%; border-radius:8px;">
-          <p>After: live arm COM feedback</p>
-        </video>
-      </div>
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem;">Left: MPAC ignores arm &nbsp;|&nbsp; Right: live arm COM feedback</p>
-
-      <h3>Before vs. After — Walking While Arm Moves</h3>
+      <h3>STM32 Serial-to-CAN Bridge</h3>
       <p>
-        When the arm moves during walking, its COM shifts ~11 cm forward/back and left/right.
-        Without feedback, the body leans noticeably each time the arm moves. With feedback,
-        body roll and pitch are reduced by 3.5–4.6× RMS:
+        An STM32 Nucleo-F446RE with a Waveshare CAN shield acts as a thin bridge between the PC and
+        the motors. The PC sends checksummed ASCII command lines over UART at 1 Mbaud. The firmware packs
+        them into 8-byte MIT-mode CAN frames (16-bit position; 12-bit velocity, Kp, Kd and torque
+        feedforward), using standard-ID frames for the AK70/AK40 (CAN IDs 1–3) and extended-ID frames
+        with a different field layout for the AK60 (ID 104). Motor feedback is relayed back as hex with
+        an STM32 timestamp for latency measurement. A 2 s feedback watchdog disables any motor that
+        goes silent. The PC freezes all motors on runaway motion, a command-echo mismatch, or a motor fault code.
       </p>
-      <table style="border-collapse:collapse; font-size:0.9rem; margin:0.75rem 0 1.25rem; width:100%; max-width:600px;">
-        <thead>
-          <tr style="border-bottom:2px solid var(--border);">
-            <th style="text-align:left; padding:0.4rem 0.75rem;"></th>
-            <th style="padding:0.4rem 0.75rem;">No feedback</th>
-            <th style="padding:0.4rem 0.75rem;">Live COM</th>
-            <th style="padding:0.4rem 0.75rem;">Improvement</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr style="border-bottom:1px solid var(--border);">
-            <td style="padding:0.4rem 0.75rem;">Roll RMS / peak</td>
-            <td style="padding:0.4rem 0.75rem;">1.58° / 3.67°</td>
-            <td style="padding:0.4rem 0.75rem;">0.45° / 1.44°</td>
-            <td style="padding:0.4rem 0.75rem;">3.5× / 2.5×</td>
-          </tr>
-          <tr>
-            <td style="padding:0.4rem 0.75rem;">Pitch RMS / peak</td>
-            <td style="padding:0.4rem 0.75rem;">2.32° / 3.57°</td>
-            <td style="padding:0.4rem 0.75rem;">0.50° / 1.14°</td>
-            <td style="padding:0.4rem 0.75rem;">4.6× / 3.1×</td>
-          </tr>
-        </tbody>
-      </table>
-      <figure style="margin:0 0 1.5rem;">
-        <img src="assets/hier_compare_arm_walk.png" alt="Before vs after comparison: roll and pitch while arm moves during walking"
-             style="width:100%; max-width:900px; border-radius:8px;" />
-        <figcaption style="font-size:0.85rem; color:var(--muted); margin-top:0.4rem;">
-          Roll, pitch, height, and drift — arm moving while walking (run 3 vs run 4)
-        </figcaption>
-      </figure>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; max-width:720px; margin-bottom:1.5rem;">
-        <video src="assets/hier_run3.mp4" controls style="width:100%; border-radius:8px;">
-          <p>Before: arm moves, MPAC ignores it</p>
-        </video>
-        <video src="assets/hier_run4.mp4" controls style="width:100%; border-radius:8px;">
-          <p>After: arm moves, live COM feedback</p>
-        </video>
+      <div class="img-row cover">
+        <figure>
+          <img loading="lazy" src="assets/hier_bench_can_setup.jpg" alt="Bench bring-up: STM32 Nucleo with Waveshare CAN shield wired to a CubeMars motor" />
+          <figcaption>Bench bring-up: Nucleo + CAN shield driving a CubeMars motor</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/hier_nucleo.jpg" alt="STM32 Nucleo-64 development board" />
+          <figcaption>STM32 Nucleo-64 (F446RE)</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/hier_can_shield.jpg" alt="Waveshare RS485/CAN shield" />
+          <figcaption>Waveshare CAN shield</figcaption>
+        </figure>
       </div>
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.5rem;">Left: MPAC ignores arm &nbsp;|&nbsp; Right: live arm COM feedback</p>
+      <figure class="single" style="max-width:520px;">
+        <img loading="lazy" src="assets/hier_stm32_pinout.png" alt="STM32CubeMX pinout of the STM32F446RE with CAN1 on PB8 and PB9, UART, debug, and clock pins enabled" />
+        <figcaption>STM32F446RE pin configuration in STM32CubeMX: CAN1 on PB8/PB9, plus UART, debug, and clock pins</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
+      <h2>Mechanism Iteration</h2>
+      <p>
+        The transforming linkage went through several versions. An early version extended and
+        retracted an eight-link closed chain with a motor-driven lead screw (below). After modeling
+        it for my MAE 589 course project, I moved to a simpler design: the current arm uses a simpler parallelogram four-bar driven by one CubeMars AK40.
+      </p>
+      <div class="img-row cover">
+        <figure>
+          <img loading="lazy" src="assets/hier_linkage_leadscrew.jpg" alt="Early linkage prototype: motor coupled to a lead screw on an orange 3D-printed link" />
+          <figcaption>Early lead-screw linkage</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/hier_linkage_actuating.webp" alt="Animation: early lead-screw linkage prototype extending and retracting" />
+          <figcaption>Lead-screw linkage actuating</figcaption>
+        </figure>
+      </div>
+
+
+      <h3>End Effector</h3>
+      <p>
+        The wrist originally used a differential driven by two stepper motors. I removed one DOF,
+        so the wrist is now driven directly by a single stepper (powered through a buck converter),
+        which is more robust. The gripper is a flexible, gear-driven design with latticed TPU fingers
+        inspired by the UMI gripper. I am prototyping a flexible force-sensitive resistor in a
+        voltage-divider circuit for grasp sensing.
+      </p>
+      <div class="img-row">
+        <figure>
+          <img loading="lazy" src="assets/hier_wrist_differential.jpg" alt="Obsolete two-stepper differential wrist mechanism, orange 3D-printed" />
+          <figcaption>Earlier two-stepper differential wrist (replaced)</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/hier_gripper_cad.png" alt="Flexible gripper CAD: gear-driven two-finger design with latticed TPU fingers, inspired by the UMI gripper" />
+          <figcaption>Flexible TPU gripper, inspired by the UMI gripper</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/hier_fsr_breadboard.jpg" alt="Flexible force-sensitive resistor in a voltage divider on a breadboard" />
+          <figcaption>FSR grasp-sensing prototype</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Research Poster</h2>
+      <figure class="poster-embed">
+        <img loading="lazy" src="assets/gcsp_fall.jpg" alt="GCSP Fall Symposium poster: Design of Transformable Robotic Arm for Quadruped Robots" />
+        <figcaption>GCSP Fall Symposium: Design of Transformable Robotic Arm for Quadruped Robots (earlier prototype)</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -273,21 +300,10 @@
     <div class="container">
       <h2>Humanoid Arm</h2>
       <p>
-        A parallel HIER Lab project — open-source humanoid arm adapted for custom motors and
-        3D-printed manufacturing, with link lengths tuned to meet specific reach and workspace
-        requirements for humanoid locomotion tasks.
+        A second HIER Lab project: an open-source humanoid arm adapted for different motors, made robust
+        enough to 3D print, with link lengths adjusted for different types of locomotion.
       </p>
       <a class="btn" href="humanoid-arm.html">View Humanoid Arm Project &rarr;</a>
-    </div>
-  </section>
-
-  <section class="project-section">
-    <div class="container">
-      <h2>Research Poster</h2>
-      <figure class="poster-embed">
-        <img src="assets/gcsp_fall.jpg" alt="HIER Lab GCSP Fall Symposium poster — Design of Transformable Robotic Arm for Quadruped Robots" />
-        <figcaption>GCSP Fall Symposium — Design of Transformable Robotic Arm for Quadruped Robots</figcaption>
-      </figure>
     </div>
   </section>
 

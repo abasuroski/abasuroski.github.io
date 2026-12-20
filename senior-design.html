@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Senior Design — Andrea Basuroski</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Senior Design | Andrea Basuroski</title>
+  <meta name="description" content="Designing, simulating, building and statically testing an energy-absorbing aircraft-seat leg and beam assembly" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Senior Design | Andrea Basuroski" />
+  <meta property="og:description" content="Designing, simulating, building and statically testing an energy-absorbing aircraft-seat leg and beam assembly" />
+  <meta property="og:image" content="https://abasuroski.github.io/assets/thumbs/senior.jpg" />
+  <meta property="og:url" content="https://abasuroski.github.io/senior-design.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -17,68 +27,163 @@
 
   <section id="hero" class="hero-short">
     <div class="hero-inner">
-      <p class="project-eyebrow">MAE Senior Design — Fall 2025</p>
+      <p class="project-eyebrow">MAE Senior Design, 2025–2026 · Sponsored by Collins Aerospace</p>
       <h1>Non-Destructive Margin of Safety</h1>
-      <p class="tagline">Design, analyze, manufacture, and structurally test a custom assembly at Collins Aerospace</p>
+      <p class="tagline">Designing, simulating, building and statically testing an energy-absorbing aircraft-seat leg and beam assembly</p>
     </div>
   </section>
 
   <section>
     <div class="container">
       <p class="project-overview">
-        A four-person team project sponsored by Collins Aerospace. The goal: design a lightweight
-        structural assembly, predict its failure behavior using finite element analysis, manufacture it,
-        and validate the predictions against instrumented physical testing at Collins Aerospace's
-        facility in Raleigh. The project taught the full engineering cycle — from concept to
-        CDR to test — under real aerospace industry constraints.
-        Team: Andrea Basuroski, Liam Brosnahan, Dillon Harris, Tripp Rainey.
+        Collins Aerospace's Commercial Aircraft Seating division designs seat structures that
+        deform plastically in a controlled way to absorb crash energy. Our four-person team's
+        project was part of their Margin of Safety program with NC State senior design. The
+        goal was to design and build the legs, support beams and spreader of a seat base, predict
+        its effective plastic strain with finite element analysis, and then compare the prediction
+        against a single instrumented static test run by Collins. I did all of the CAD and all
+        of the FEA for the project. I was also the team's sponsor contact and lathe machinist.
       </p>
+    </div>
+  </section>
 
-      <h2>Design</h2>
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Requirements</h2>
+      <table class="data-table">
+        <tr><th>Constraint</th><th>Requirement</th></tr>
+        <tr><td>Budget</td><td>≤ $1,000</td></tr>
+        <tr><td>Material</td><td>Aluminum alloys</td></tr>
+        <tr><td>Leg envelope</td><td>Front fitting 5/16-24 UNF, rear 3/8″ bolt; legs ≤ 36″ apart; ≤ 23″ between fitting studs</td></tr>
+        <tr><td>Beams</td><td>≤ 13″ from leg bottom to beam center; exceed yield at ≈ 4,000 lbf</td></tr>
+        <tr><td>Spreader</td><td>≥ 1.02″ load hole, 14.5″ × 2.3″ from rear pivot to load point</td></tr>
+        <tr><td>Loading</td><td>Static load applied 20° above horizontal</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <div class="container">
+      <h2>Concept Selection</h2>
       <p>
-        The structure is a welded aluminum frame consisting of two parallel beams (back beam
-        0.175" thick, front beam 0.125" thick) spanning 18 inches between two curved leg
-        assemblies, with a central spreader for lateral stiffness. The varying beam thicknesses
-        were chosen to intentionally shift the margin of safety — the thinner front beam is the
-        predicted critical failure location.
+        Each team member produced an individual concept. We then scored them in a weighted
+        decision matrix. Weight carried 0.45 of the score; durability and toughness 0.15 each;
+        machinability and design quality 0.10 each; cost 0.05. The winning concept scored 8.3 out of 10.
+        It has I-section legs with ribbing, a curved rear leg that straightens under load
+        to absorb energy, beams set toward the front, and a spreader that clamps onto the tubes
+        instead of using bolt holes, so there are no stress concentrators at mid-span.
       </p>
-      <div class="img-row">
-        <img src="assets/sd_cad_exploded.jpg" alt="Exploded assembly drawing — back beam, front beam, legs, spreader, and fasteners" />
-        <img src="assets/sd_cad_assembly.jpg" alt="Assembly drawing with orthographic and isometric views showing full structure dimensions" />
-      </div>
-
-      <h2>Finite Element Analysis</h2>
+      <figure class="single">
+        <img loading="lazy" src="assets/sd_final_design.png" alt="Final design CAD with spreader, two tubular beams, and two ribbed legs labeled 1 to 3" />
+        <figcaption>Final design: (1) clamping spreader, (2) 6061-T6 tube beams, (3) 2024 aluminum legs with a curved rear member</figcaption>
+      </figure>
       <p>
-        Static and dynamic analyses were run in ANSYS to predict strain and stress distributions
-        under the expected loading conditions. The static model (Mechanical) predicted maximum
-        principal elastic strain concentrations at the leg-to-beam interface. The dynamic model
-        (LS-DYNA) tracked stress evolution over a 20-second load application, confirming the
-        critical location and providing the predicted margin of safety.
+        Material choice followed each part's job. The beams are meant to yield, so they use
+        6061-T6 (E = 68.9 GPa). It is ductile and has a predictable plastic response. The legs and spreader
+        have to carry load into the beams without bending, so they use stiffer, stronger 2024
+        (E = 73.1 GPa). We ruled out 7075 because it is prone to brittle cracking and costs more. Welding
+        was also ruled out, since it would change the aluminum's heat treatment. The assembly
+        uses only bolts threaded into the legs plus the spreader clamp, so it can be taken apart
+        and inspected at the test lab.
       </p>
       <div class="img-row">
-        <img src="assets/sd_fea_strain.jpg" alt="ANSYS static structural FEA — maximum principal elastic strain colormap" />
-        <img src="assets/sd_fea_stress.jpg" alt="ANSYS LS-DYNA dynamic stress analysis — maximum principal stress over 20s with time history" />
+        <figure>
+          <img loading="lazy" src="assets/sd_cad_exploded.jpg" alt="Exploded assembly drawing with bill of materials" />
+          <figcaption>Exploded assembly drawing with BOM</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/sd_mockup.jpg" alt="Black 3D-printed one-third scale mock-up of the seat base on a table" />
+          <figcaption>⅓-scale 3D-printed mock-up</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/sd_final_render.png" alt="SolidWorks render of the final seat base with a blue spreader clamped on two tubes" />
+          <figcaption>Refined design as built and tested (CAD render)</figcaption>
+        </figure>
       </div>
+    </div>
+  </section>
 
-      <h2>Structural Testing</h2>
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Analysis</h2>
       <p>
-        The structure was tested at an external test facility before and after the design
-        validation event. Pre-test (PRE) and post-test (POST) photos document the structure's
-        condition and configuration at each stage.
+        We first sketched the deformation we wanted. When the 20° load is applied, the curved
+        back leg should straighten and the front of the leg should bend forward. This spreads
+        the energy absorption over time.
       </p>
       <div class="img-row">
-        <img src="assets/sd_mos6_pre.jpg" alt="NCSU MOS-6 PRE — structural test article pre-test configuration" />
-        <img src="assets/sd_mos6_pre_closeup.jpg" alt="NCSU MOS-6 PRE — closeup of joint assembly" />
+        <figure>
+          <img loading="lazy" src="assets/sd_load_noload.png" alt="Leg and spreader side view with no load" />
+          <figcaption>No load</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/sd_load_applied.png" alt="Load applied at 20 degrees on the spreader" />
+          <figcaption>Load applied at 20°</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/sd_load_expected.png" alt="Arrows showing expected leg deformation" />
+          <figcaption>Expected deformation</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/sd_fbd_system.png" alt="Free body diagram of full assembly with reaction forces" />
+          <figcaption>Full-system free-body diagram</figcaption>
+        </figure>
       </div>
-      <div class="img-row">
-        <img src="assets/sd_mos6_joint.jpg" alt="NCSU MOS-6 — joint detail with cork damping patches" />
-        <img src="assets/sd_mos6_post.jpg" alt="NCSU MOS-6 POST — post-test configuration" />
+      <p>
+        We derived free-body equations for the full system, the legs, the spreader and the beams, with
+        P = 4,500 lb at 20° and symmetric left/right reactions. I then built the FEA model in ANSYS.
+        It used piecewise-linear plasticity (MAT_024) for both alloys, a solid hex mesh with three
+        elements through each tube wall, and a tet mesh on the legs and spreader. The legs were
+        fixed at the rail, and the load ramped linearly from 0 to 4,500 lbf over 12 s at the
+        spreader hole.
+      </p>
+      <div class="img-row natural">
+        <figure>
+          <img loading="lazy" src="assets/sd_fea_strain.jpg" alt="ANSYS maximum principal elastic strain contour on the assembly" />
+          <figcaption>Max principal elastic strain, peaking at 0.0036 at mid-span of the front beam</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/sd_fea_stress.jpg" alt="ANSYS maximum principal stress contour with load time history" />
+          <figcaption>Max principal stress, peaking at 77 MPa at mid-span of the back beam</figcaption>
+        </figure>
       </div>
-      <img src="assets/sd_mos6_post2.jpg" alt="NCSU MOS-6 POST — additional post-test angle"
-           style="width:100%;max-width:720px;border-radius:var(--radius);border:1px solid var(--border);margin:1rem 0;" />
+      <p>
+        At CDR the beams were still elastic, with a peak stress of 77 MPa against 6061-T6's ~276 MPa yield.
+        So my analysis told us to thin the tube walls (to 0.063″ and 0.083″), which would let the
+        beams reach plastic strain at the target load. Our cost estimate was about $1,650, against the
+        $1,000 budget. The 1″ 2024 plate for the legs and spreader drove most of that.
+      </p>
+    </div>
+  </section>
 
-      <h2>Results</h2>
-      <p><!-- Outcomes — compare FEA predictions to test measurements, margin of safety --></p>
+  <section class="project-section">
+    <div class="container">
+      <h2>Fabrication &amp; Static Test</h2>
+      <p>
+        We machined the parts in the MAE shop and assembled the article. Collins Aerospace then
+        tested it statically. These photos show the article before and after the test.
+      </p>
+      <div class="img-row cover">
+        <figure>
+          <img loading="lazy" src="assets/sd_mos6_pre.jpg" alt="Test article mounted on the test fixture before loading" />
+          <figcaption>Pre-test, mounted on the fixture</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/sd_mos6_post.jpg" alt="Test article after static loading showing deformed beams" />
+          <figcaption>Post-test</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/sd_mos6_joint.jpg" alt="Close-up of beam-to-leg joint after testing" />
+          <figcaption>Beam-to-leg joint after testing</figcaption>
+        </figure>
+      </div>
+
+      <h3>What I Took Away</h3>
+      <ul class="project-list">
+        <li>With only one physical test, the simulation has to be right the first time; the FEA showed us the beams were too stiff before anything was built.</li>
+        <li>Material choice is a design tool: we used ductile 6061 where we wanted yielding and stiff 2024 where we didn't.</li>
+        <li>How to work with an industry sponsor: a requirements change mid-project, test plans written to their template, and cost tradeoffs between machining in-house and outsourcing.</li>
+      </ul>
     </div>
   </section>
 
