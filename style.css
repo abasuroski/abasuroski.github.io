@@ -570,3 +570,8 @@ pre.equation {
 .video-pair .video-embed { margin: 0; }
 @media (max-width: 600px) { .video-pair { grid-template-columns: 1fr; } }
 .card-thumb-empty { background: linear-gradient(135deg, #eef2f7, #e2e8f0); }
+
+/* Hero buttons: even spacing when they wrap on narrow screens */
+@media (max-width: 760px) {
+  .hero-text .btn { margin: 0.25rem; }
+}
