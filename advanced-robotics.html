@@ -221,6 +221,71 @@
     </div>
   </section>
 
+  <section class="project-section">
+    <div class="container">
+      <h2>Course Assignment: Reinforcement Learning Wall Follower</h2>
+      <p>
+        Before the final project, the course's individual programming assignments covered
+        reinforcement learning and probabilistic localization. In the first, a TurtleBot3 in
+        Gazebo had to learn to follow the right-hand wall through a maze using tabular
+        Q-learning and SARSA. Working from a course-provided ROS 2 skeleton, I filled in the
+        learning components, then trained and compared both algorithms.
+      </p>
+      <ul class="project-list">
+        <li><strong>State:</strong> LiDAR distances in four sectors (front, front-right, right, rear-right), each binned into five levels around a 0.6 m target wall distance, for 625 discrete states</li>
+        <li><strong>Actions:</strong> five velocity commands: forward, plus gentle and sharp turns in each direction</li>
+        <li><strong>Reward:</strong> positive for holding the target distance from the wall, a growing penalty for closing in on obstacles, a penalty for losing the wall, and early termination on a near collision</li>
+        <li><strong>Training:</strong> epsilon-greedy exploration decayed from 0.8 to 0.05, with episodes capped at 600 steps</li>
+      </ul>
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/V1ut2iWdBJE" title="Reinforcement learning wall follower assignment video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <h3 style="margin-top:1.5rem;">Q-learning vs. SARSA</h3>
+      <p>
+        Q-learning learned faster. Its 20-episode average reward peaked around 600 within
+        145 episodes, while SARSA's peaked around 480 over 241 episodes, and Q-learning kept
+        the robot on the wall longer (300 vs. 236 steps per episode on average). SARSA improved
+        more slowly and less steadily. The two runs were trained for different numbers of
+        episodes, so this compares learning speed rather than final performance.
+      </p>
+      <figure class="single" style="max-width:100%;">
+        <img loading="lazy" src="assets/arob_rl_q_vs_sarsa.png" alt="Training curves of episode reward and steps survived per episode for Q-learning and SARSA" />
+        <figcaption>Training curves, plotted from my logged training data</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="project-section alt">
+    <div class="container">
+      <h2>Course Assignment: Particle Filter Localization</h2>
+      <p>
+        The second assignment was Monte Carlo localization: estimating the robot's pose on a
+        known map from odometry and LiDAR alone. I mapped a simulated house with SLAM while
+        driving the TurtleBot3, then implemented the filter on top of a course starter package:
+      </p>
+      <ul class="project-list">
+        <li><strong>Likelihood field:</strong> precomputed from the occupancy map with a distance transform, so each LiDAR beam is scored by how close its endpoint lands to a wall</li>
+        <li><strong>Motion model:</strong> odometry-based, with noise added to each particle's predicted motion</li>
+        <li><strong>Resampling:</strong> low-variance resampling to keep the particle set diverse</li>
+        <li><strong>Augmented MCL:</strong> injects random particles when measurement likelihood drops, so the filter can recover if it loses track of the robot</li>
+      </ul>
+      <p>
+        Particles start spread uniformly over the house and collapse onto the robot's true
+        pose as it drives.
+      </p>
+      <div class="img-row">
+        <figure>
+          <img loading="lazy" src="assets/arob_pf_converged.png" alt="RViz map with the particle cloud converged on the robot" />
+          <figcaption>Particle cloud (red) converged on the robot's pose in RViz</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="assets/arob_pf_likelihood_field.png" alt="Likelihood field heat map generated from the house map" />
+          <figcaption>Likelihood field generated from the SLAM map</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <p>&copy; 2026 Andrea Basuroski</p>
   </footer>
